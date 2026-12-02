@@ -268,6 +268,17 @@
     document.body.appendChild(aura);
   }
 
+  /* ---------- 1.6 前景祥云纹 / 山影 ---------- */
+  function initVeil() {
+    if (document.querySelector('.scifi-veil')) return;
+    var veil = document.createElement('div');
+    veil.className = 'scifi-veil';
+    veil.innerHTML = '<span class="cloud-ink"></span>' +
+      '<span class="ridges"><span class="ridge ridge-far"></span>' +
+      '<span class="ridge ridge-near"></span></span>';
+    document.body.appendChild(veil);
+  }
+
   /* 本主题把滚动放在 #container 上（height:100% + overflow-y:auto），
      所以 window.scrollY 永远是 0，必须同时兼容内部滚动容器 */
   var scroller = document.getElementById('container');
@@ -427,6 +438,7 @@
 
   function init() {
     initAura();
+    initVeil();
     initProgress();
     initCopy();
     initReadTime();
