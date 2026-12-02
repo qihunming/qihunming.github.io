@@ -1,0 +1,22 @@
+<%
+  var tagList = site.tags.toArray().sort(function (a, b) {
+    return b.length - a.length;
+  });
+%>
+<div class="scifi-index">
+  <h2 class="scifi-index__title"><%= page.title || '标签' %></h2>
+  <p class="scifi-index__desc">共 <%= tagList.length %> 个标签 · 按文章数量排序</p>
+  <% if (!tagList.length) { %>
+    <p class="scifi-index__desc">还没有标签，写文章时在 front-matter 里加 tags 即可。</p>
+  <% } else { %>
+    <div class="scifi-index__list">
+      <% tagList.forEach(function (tag) { %>
+        <a class="scifi-chip" href="<%- url_for(tag.path) %>">
+          <span><%= tag.name %></span>
+          <span class="scifi-chip__count"><%= tag.length %></span>
+        </a>
+      <% }); %>
+    </div>
+  <% } %>
+  <p class="scifi-index__desc" style="margin-top:28px">想看全部文章？去 <a href="<%- url_for('/archives/') %>" style="color:#7ee7ff;border-bottom:1px solid rgba(126,231,255,.35)">归档</a>。</p>
+</div>
