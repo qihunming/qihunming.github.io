@@ -1,6 +1,11 @@
 <% if (theme.giscus && theme.giscus.enable && theme.giscus.repo_id && theme.giscus.category_id) { %>
 <div class="giscus-wrap">
   <div class="giscus-title">评论区 / comments</div>
+  <div class="giscus-meta">
+    <span class="giscus-mode">GitHub 账号登录</span>
+    <span class="giscus-note">支持 Markdown、表情与回复提醒，登录后即可发言</span>
+    <a class="giscus-join" href="https://github.com/signup" target="_blank" rel="noopener">没有账号？30 秒注册</a>
+  </div>
   <div class="giscus"></div>
   <script src="https://giscus.app/client.js"
     data-repo="<%= theme.giscus.repo %>"
@@ -9,7 +14,7 @@
     data-category-id="<%= theme.giscus.category_id %>"
     data-mapping="<%= theme.giscus.mapping || 'pathname' %>"
     data-strict="0"
-    data-reactions-enabled="1"
+    data-reactions-enabled="0"
     data-emit-metadata="0"
     data-input-position="top"
     data-theme="<%= theme.giscus.theme || 'dark' %>"
