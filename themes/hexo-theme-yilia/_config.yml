@@ -63,9 +63,9 @@ gitment_oauth:
 # ===== 科幻皮肤配色（深空色系）=====
 style:
   # 左侧头像区的背景
-  header: 'linear-gradient(200deg,#0a0f22 0%,#16204a 55%,#2a1a4d 100%)'
+  header: 'linear-gradient(200deg,#e4eff7 0%,#eef5fa 55%,#dfeaf3 100%)'
   # 右滑抽屉的背景
-  slider: 'linear-gradient(180deg,#070b18 0%,#0e1a36 55%,#1d1233 100%)'
+  slider: 'linear-gradient(180deg,#eef5fb 0%,#e4eff7 55%,#f2f8fc 100%)'
 
 slider:
   showTags: true
