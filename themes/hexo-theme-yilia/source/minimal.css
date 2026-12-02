@@ -1464,3 +1464,86 @@ body .tools-col .tools-wrap { padding-bottom: 60px !important; }
 /* 打开抽屉时的整页底色：保持浅色，不再切到深空渐变 */
 body #container.show { background: linear-gradient(180deg, #eef5fb 0%, #e4eff7 55%, #f2f8fc 100%) !important; }
 #scifi-bg { width: 100%; height: 100%; }
+
+/* 22. 卡片底部标签行：加大呼吸、分类与标签区分开 */
+body .article-info .article-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+body .article-info .article-tag-list-item { float: none; margin: 0; }
+body .article-info .article-tag,
+body .article-info .article-category { float: none; margin: 0; }
+
+/* 普通标签：白底细描边，方角等宽字 */
+body .article-info .article-tag-list .article-tag-list-link {
+  padding: 4px 9px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 18px;
+  border: 1px solid rgba(15, 118, 110, .28);
+  border-radius: 2px;
+  background: #ffffff;
+  color: #0f766e;
+  letter-spacing: .02em;
+}
+body .article-info .article-tag-list .article-tag-list-link:hover {
+  background: rgba(15, 118, 110, .1);
+  border-color: rgba(15, 118, 110, .6);
+  color: #0f5f59;
+  box-shadow: none;
+}
+
+/* 分类：实底墨绿，和标签一眼分开 */
+body .article-info .article-category .article-category-link {
+  padding: 4px 10px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 18px;
+  border: 1px solid #0f766e;
+  border-radius: 2px;
+  background: #0f766e;
+  color: #ffffff;
+  letter-spacing: .02em;
+}
+body .article-info .article-category .article-category-link:hover {
+  background: #0b5f59;
+  border-color: #0b5f59;
+  color: #ffffff;
+  box-shadow: 0 3px 10px -4px rgba(15, 118, 110, .55);
+}
+body .article-info .article-category .icon {
+  display: inline-block;
+  margin-right: 5px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, .85);
+}
+body .article-info .article-tag .icon { display: none; }
+
+/* 22 补：主题 .tagcloud a 写死了 height:18px，会把 padding 吃掉 */
+body .article-info .article-tag-list .article-tag-list-link,
+body .article-info .article-category .article-tag-list-link {
+  height: auto;
+  min-height: 26px;
+}
+/* 分类用的也是 article-tag-list-link，这里单独实底 */
+body .article-info .article-category .article-tag-list-link {
+  padding: 4px 10px;
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #ffffff;
+}
+body .article-info .article-category .article-tag-list-link:hover {
+  background: #0b5f59;
+  border-color: #0b5f59;
+  color: #ffffff;
+}
+body .article-info .article-category .icon {
+  display: inline-block;
+  margin-right: 5px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, .85);
+}
