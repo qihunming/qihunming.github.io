@@ -2,7 +2,16 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
-    <loc>https://qihunming.github.io/2026/12/02/springboot-config/</loc>
+    <loc>https://qihunming.github.io/2026/12/02/party-games/</loc>
+    
+    <lastmod>2026-12-02</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://qihunming.github.io/2026/12/02/tool-picks/</loc>
     
     <lastmod>2026-12-02</lastmod>
     
@@ -20,7 +29,7 @@
   </url>
   
   <url>
-    <loc>https://qihunming.github.io/2026/11/28/jdk-install/</loc>
+    <loc>https://qihunming.github.io/2026/12/02/springboot-config/</loc>
     
     <lastmod>2026-12-02</lastmod>
     
@@ -38,7 +47,7 @@
   </url>
   
   <url>
-    <loc>https://qihunming.github.io/2026/11/26/idea-install/</loc>
+    <loc>https://qihunming.github.io/2026/11/24/office-install/</loc>
     
     <lastmod>2026-12-02</lastmod>
     
@@ -47,7 +56,16 @@
   </url>
   
   <url>
-    <loc>https://qihunming.github.io/2026/11/24/office-install/</loc>
+    <loc>https://qihunming.github.io/2026/11/28/jdk-install/</loc>
+    
+    <lastmod>2026-12-02</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://qihunming.github.io/2026/11/26/idea-install/</loc>
     
     <lastmod>2026-12-02</lastmod>
     
@@ -110,48 +128,6 @@
 
   
   <url>
-    <loc>https://qihunming.github.io/tags/JDK/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://qihunming.github.io/tags/Java/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://qihunming.github.io/tags/Windows/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://qihunming.github.io/tags/Navicat/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://qihunming.github.io/tags/MySQL/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://qihunming.github.io/tags/%E6%95%B0%E6%8D%AE%E5%BA%93%E5%B7%A5%E5%85%B7/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://qihunming.github.io/tags/%E7%BC%96%E7%A8%8B/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
@@ -180,14 +156,21 @@
   </url>
   
   <url>
-    <loc>https://qihunming.github.io/tags/IDEA/</loc>
+    <loc>https://qihunming.github.io/tags/Navicat/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://qihunming.github.io/tags/%E5%B7%A5%E5%85%B7/</loc>
+    <loc>https://qihunming.github.io/tags/MySQL/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://qihunming.github.io/tags/%E6%95%B0%E6%8D%AE%E5%BA%93%E5%B7%A5%E5%85%B7/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -208,14 +191,7 @@
   </url>
   
   <url>
-    <loc>https://qihunming.github.io/tags/Spring-Boot/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://qihunming.github.io/tags/MyBatis/</loc>
+    <loc>https://qihunming.github.io/tags/Windows/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -243,14 +219,49 @@
   </url>
   
   <url>
-    <loc>https://qihunming.github.io/tags/Tomcat/</loc>
+    <loc>https://qihunming.github.io/tags/%E6%A1%8C%E6%B8%B8/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://qihunming.github.io/tags/JavaWeb/</loc>
+    <loc>https://qihunming.github.io/tags/%E8%81%9A%E4%BC%9A/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://qihunming.github.io/tags/Cabo/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://qihunming.github.io/tags/JDK/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://qihunming.github.io/tags/Java/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://qihunming.github.io/tags/IDEA/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://qihunming.github.io/tags/%E5%B7%A5%E5%85%B7/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -271,13 +282,55 @@
   </url>
   
   <url>
+    <loc>https://qihunming.github.io/tags/MyBatis/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://qihunming.github.io/tags/Maven/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
+  <url>
+    <loc>https://qihunming.github.io/tags/Tomcat/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://qihunming.github.io/tags/JavaWeb/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://qihunming.github.io/tags/%E6%95%88%E7%8E%87/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://qihunming.github.io/tags/Spring-Boot/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
 
+  
+  <url>
+    <loc>https://qihunming.github.io/categories/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
   
   <url>
     <loc>https://qihunming.github.io/categories/%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/</loc>
@@ -287,7 +340,14 @@
   </url>
   
   <url>
-    <loc>https://qihunming.github.io/categories/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0/</loc>
+    <loc>https://qihunming.github.io/categories/%E5%BB%BA%E7%AB%99/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://qihunming.github.io/categories/%E6%B8%B8%E6%88%8F/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -301,7 +361,7 @@
   </url>
   
   <url>
-    <loc>https://qihunming.github.io/categories/%E5%BB%BA%E7%AB%99/</loc>
+    <loc>https://qihunming.github.io/categories/%E5%B7%A5%E5%85%B7%E6%8E%A8%E8%8D%90/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
