@@ -3,7 +3,7 @@ author: qihun
 subtitle: '代码 · 思考 · 折腾'
 
 # 头像：图片放在 themes/hexo-theme-yilia/source/img/ 下
-avatar: /img/avatar.png
+avatar: /img/avatar-light.png
 
 # 顶部导航（每一项都必须对应真实存在的页面，否则会 404）
 menu:
@@ -91,5 +91,5 @@ giscus:
   category: General
   category_id: DIC_kwDODbZ0LM4DMeaU
   mapping: pathname
-  theme: dark
+  theme: light
   lang: zh-CN

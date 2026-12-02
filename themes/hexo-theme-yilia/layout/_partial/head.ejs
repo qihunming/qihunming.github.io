@@ -24,8 +24,8 @@
   <link rel="dns-prefetch" href="<%= config.url %>">
   <title><% if (title){ %><%= title %> | <% } %><%= config.title %></title>
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <meta name="theme-color" content="#04060e">
-  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
   <script>window.SCIFI_ROOT = '<%- url_for("/") %>';</script>
   <script>
     /* 首屏就按本地时间定配色，避免闪一下默认色 */
@@ -33,7 +33,7 @@
       var h = new Date().getHours();
       var p = (h >= 5 && h < 8) ? 'dawn' : (h >= 8 && h < 17) ? 'day' : (h >= 17 && h < 20) ? 'dusk' : 'night';
       document.documentElement.setAttribute('data-period', p);
-      var color = { dawn: '#0a0718', day: '#050b18', dusk: '#0c0712', night: '#04060e' }[p];
+      var color = '#ffffff';
       var meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.setAttribute('content', color);
     })();
