@@ -31,6 +31,13 @@
   --left-2:     rgba(6, 9, 18, .97);
   --left-glow-1: rgba(34, 211, 238, .26);
   --left-glow-2: rgba(139, 92, 246, .32);
+
+  /* 灵气层（玄幻光晕 / 极光 / 天光），随时间段换色 */
+  --aura-1:     rgba(34, 211, 238, .22);
+  --aura-2:     rgba(139, 92, 246, .26);
+  --aura-3:     rgba(244, 114, 182, .16);
+  --aura-beam:  rgba(150, 230, 255, .14);
+  --aura-cloud: rgba(130, 190, 255, .14);
 }
 
 /* ---------- 0.1 时间段配色：凌晨 / 白天 / 黄昏 / 深夜 ---------- */
@@ -44,34 +51,59 @@ html[data-period="dawn"] {
   --left-2:     rgba(10, 6, 22, .97);
   --left-glow-1: rgba(244, 114, 182, .40);
   --left-glow-2: rgba(251, 191, 36, .26);
+  --aura-1:     rgba(255, 168, 214, .42);
+  --aura-2:     rgba(168, 128, 255, .40);
+  --aura-3:     rgba(255, 210, 140, .26);
+  --aura-beam:  rgba(255, 214, 190, .24);
+  --aura-cloud: rgba(255, 205, 230, .22);
 }
 html[data-period="day"] {
-  --bg-deep:    #050b18;
-  --sky-1:      rgba(56, 189, 248, .46);
-  --sky-2:      rgba(59, 130, 246, .36);
-  --sky-3:      rgba(34, 211, 238, .28);
-  --vignette:   rgba(3, 8, 18, .86);
-  --left-1:     rgba(8, 18, 36, .96);
-  --left-2:     rgba(5, 11, 24, .97);
-  --left-glow-1: rgba(56, 189, 248, .42);
-  --left-glow-2: rgba(59, 130, 246, .30);
+  /* 白天：云海天光，明显提亮 */
+  --bg-deep:    #123a55;
+  --sky-1:      rgba(196, 242, 255, .68);
+  --sky-2:      rgba(96, 186, 232, .46);
+  --sky-3:      rgba(255, 219, 165, .34);
+  --vignette:   rgba(12, 34, 50, .52);
+  --grid:       rgba(170, 225, 255, .06);
+  --left-1:     rgba(17, 46, 66, .94);
+  --left-2:     rgba(10, 32, 47, .96);
+  --left-glow-1: rgba(126, 224, 255, .50);
+  --left-glow-2: rgba(255, 219, 165, .30);
+  --panel:      rgba(9, 30, 46, .72);
+  --panel-hi:   rgba(13, 41, 60, .84);
+  --line:       rgba(150, 225, 255, .26);
+  --aura-1:     rgba(196, 242, 255, .50);
+  --aura-2:     rgba(112, 196, 240, .42);
+  --aura-3:     rgba(255, 219, 165, .34);
+  --aura-beam:  rgba(255, 248, 216, .34);
+  --aura-cloud: rgba(208, 242, 255, .42);
 }
 html[data-period="dusk"] {
-  --bg-deep:    #0c0712;
+  --bg-deep:    #100a16;
   --sky-1:      rgba(251, 146, 60, .52);
   --sky-2:      rgba(244, 114, 182, .40);
   --sky-3:      rgba(139, 92, 246, .30);
-  --vignette:   rgba(8, 4, 10, .90);
-  --left-1:     rgba(26, 10, 20, .96);
-  --left-2:     rgba(10, 5, 12, .97);
+  --vignette:   rgba(10, 5, 12, .84);
+  --left-1:     rgba(30, 13, 24, .95);
+  --left-2:     rgba(12, 6, 14, .96);
   --left-glow-1: rgba(251, 146, 60, .46);
   --left-glow-2: rgba(244, 114, 182, .32);
+  --aura-1:     rgba(255, 160, 90, .45);
+  --aura-2:     rgba(244, 114, 182, .38);
+  --aura-3:     rgba(160, 110, 246, .30);
+  --aura-beam:  rgba(255, 190, 120, .26);
+  --aura-cloud: rgba(255, 178, 140, .26);
 }
 html[data-period="night"] {
   --bg-deep:    #04060e;
-  --sky-1:      rgba(34, 211, 238, .22);
-  --sky-2:      rgba(139, 92, 246, .34);
-  --sky-3:      rgba(244, 114, 182, .14);
+  --sky-1:      rgba(34, 211, 238, .24);
+  --sky-2:      rgba(139, 92, 246, .36);
+  --sky-3:      rgba(244, 114, 182, .16);
+  --aura-1:     rgba(34, 211, 238, .22);
+  --aura-2:     rgba(139, 92, 246, .28);
+  --aura-3:     rgba(244, 114, 182, .14);
+  --aura-beam:  rgba(140, 225, 255, .12);
+  --aura-cloud: rgba(110, 160, 230, .12);
 }
 
 /* ---------- 1. 星域背景 ---------- */
@@ -114,6 +146,134 @@ body {
   pointer-events: none;
   display: block;
 }
+
+/* ---------- 1.5 灵气层：光晕 / 极光 / 天光（玄幻氛围） ---------- */
+.scifi-aura {
+  position: fixed;
+  inset: -8%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 62% at 50% -12%, var(--aura-1), transparent 62%),
+    radial-gradient(74% 56% at 104% 24%, var(--aura-2), transparent 70%),
+    radial-gradient(86% 64% at -6% 82%, var(--aura-3), transparent 72%),
+    radial-gradient(120% 50% at 50% 118%, var(--aura-2), transparent 68%);
+  filter: saturate(1.15);
+  animation: scifiAuraBreath 22s ease-in-out infinite alternate;
+}
+
+/* 缓慢横移的云气带，制造"雾气流动"的感觉 */
+.scifi-aura::before {
+  content: "";
+  position: absolute;
+  inset: 30% -20% auto -20%;
+  height: 42%;
+  background:
+    linear-gradient(102deg, transparent 18%, var(--aura-beam) 48%, transparent 74%),
+    linear-gradient(78deg, transparent 30%, var(--aura-3) 55%, transparent 80%);
+  opacity: .55;
+  filter: blur(26px);
+  animation: scifiAuraDrift 34s linear infinite alternate;
+}
+
+/* 天光斜射的一道柔光 */
+.scifi-aura::after {
+  content: "";
+  position: absolute;
+  top: -18%;
+  left: -10%;
+  width: 62%;
+  height: 150%;
+  background: linear-gradient(116deg, transparent 30%, var(--aura-beam) 48%, transparent 66%);
+  opacity: .55;
+  filter: blur(38px);
+  transform: rotate(-8deg);
+  transform-origin: top left;
+  animation: scifiBeam 14s ease-in-out infinite alternate;
+}
+
+@keyframes scifiAuraBreath {
+  0%   { transform: scale(1) translate3d(0, 0, 0); opacity: .82; }
+  50%  { opacity: 1; }
+  100% { transform: scale(1.06) translate3d(0, -1.5%, 0); opacity: .9; }
+}
+@keyframes scifiAuraDrift {
+  0%   { transform: translate3d(-6%, 0, 0); }
+  100% { transform: translate3d(8%, -2%, 0); }
+}
+@keyframes scifiBeam {
+  0%   { opacity: .38; }
+  50%  { opacity: .72; }
+  100% { opacity: .46; }
+}
+
+/* 云海：贴底的一层亮雾，白天尤其明显 */
+.scifi-aura .cloud {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: -14%;
+  height: 46%;
+  background:
+    radial-gradient(46% 70% at 18% 92%, var(--aura-cloud), transparent 72%),
+    radial-gradient(52% 66% at 55% 100%, var(--aura-cloud), transparent 74%),
+    radial-gradient(44% 62% at 88% 90%, var(--aura-cloud), transparent 72%);
+  filter: blur(34px);
+  opacity: .9;
+  animation: scifiCloud 28s ease-in-out infinite alternate;
+}
+
+@keyframes scifiCloud {
+  0%   { transform: translate3d(-3%, 2%, 0) scale(1.02); opacity: .72; }
+  100% { transform: translate3d(4%, -2%, 0) scale(1.08); opacity: .95; }
+}
+
+/* 另一道来自右上的暖光，和左侧冷光交叉成"天光" */
+.scifi-aura .ray {
+  position: absolute;
+  top: -30%;
+  right: -12%;
+  width: 46%;
+  height: 160%;
+  background: linear-gradient(248deg, transparent 28%, var(--aura-3) 46%, transparent 68%);
+  opacity: .5;
+  filter: blur(44px);
+  animation: scifiRay 19s ease-in-out infinite alternate;
+}
+
+@keyframes scifiRay {
+  0%   { opacity: .28; transform: translateX(-2%); }
+  100% { opacity: .62; transform: translateX(3%); }
+}
+
+/* 头像外圈的"法阵"符文环：慢速旋转的断续刻度 */
+body .left-col .profilepic::after {
+  content: "";
+  position: absolute;
+  inset: -26px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg,
+      var(--aura-1) 0deg 2.4deg, transparent 2.4deg 20deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 9px), #000 calc(100% - 8px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 9px), #000 calc(100% - 8px));
+  opacity: .30;
+  animation: scifiRune 56s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes scifiRune {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scifi-aura,
+  .scifi-aura::before,
+  .scifi-aura::after,
+  .scifi-aura .cloud,
+  .scifi-aura .ray { animation: none; }
+  body .left-col .profilepic::after { animation: none; }
+}
+
 
 ::selection { background: rgba(34, 211, 238, .35); color: #fff; }
 
@@ -158,7 +318,7 @@ body .left-col .profilepic {
   border: 1px solid rgba(34, 211, 238, .35);
   background: rgba(4, 8, 18, .9);
   box-shadow: 0 0 24px rgba(34, 211, 238, .18), inset 0 0 20px rgba(34, 211, 238, .12);
-  overflow: visible;
+  overflow: visible !important;
 }
 body .left-col .profilepic img {
   width: 100%;
