@@ -182,29 +182,29 @@
           <div id="js-content" class="content-ll">
             
   
-    <article id="post-jdk-install" class="article article-type-post  article-index" itemscope itemprop="blogPost">
+    <article id="post-mybatis-install" class="article article-type-post  article-index" itemscope itemprop="blogPost">
   <div class="article-inner">
     
       <header class="article-header">
         
   
     <h1 itemprop="name">
-      <a class="article-title" href="/2026/11/28/jdk-install/">JDK 安装与多版本切换（Windows）</a>
+      <a class="article-title" href="/2026/12/03/mybatis-install/">MyBatis 3 安装教程：依赖、驼峰映射与 Mapper 骨架</a>
     </h1>
   
 
         
-        <a href="/2026/11/28/jdk-install/" class="archive-article-date">
-  	<time datetime="2026-11-28T01:30:00.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-11-28</time>
+        <a href="/2026/12/03/mybatis-install/" class="archive-article-date">
+  	<time datetime="2026-12-03T02:30:00.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-12-03</time>
 </a>
         
       </header>
     
     <div class="article-entry" itemprop="articleBody">
       
-        <p>装 JDK 是 Java 一切的开始，但真正让人卡住的从来不是下载，而是 <code>JAVA_HOME</code> 到底该指向哪一层、<code>Path</code> 里要不要带 <code>bin</code>、装了两个版本怎么切。</p>
+        <p>MyBatis 的“安装”只有三件事：引对依赖、把 <code>mapUnderscoreToCamelCase</code> 打开、让 Mapper 接口和 XML 对上号。第三件事没做对，启动就报 <code>Invalid bound statement</code>。</p>
         
-          <a class="article-more-a" href="/2026/11/28/jdk-install/#more">阅读全文 >></a>
+          <a class="article-more-a" href="/2026/12/03/mybatis-install/#more">阅读全文 >></a>
         
       
 
@@ -217,6 +217,260 @@
 		<i class="icon-price-tags icon"></i>
 		<ul class="article-tag-list">
 			 
+        		<li class="article-tag-list-item">
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">全栈手册</a>
+        		</li>
+      		 
+        		<li class="article-tag-list-item">
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">Java</a>
+        		</li>
+      		 
+        		<li class="article-tag-list-item">
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">MyBatis</a>
+        		</li>
+      		
+		</ul>
+	</div>
+
+      
+	<div class="article-category tagcloud">
+		<i class="icon-book icon"></i>
+		<ul class="article-tag-list">
+			 
+        		<li class="article-tag-list-item">
+        			<a href="/categories/环境搭建//" class="article-tag-list-link color5">环境搭建</a>
+        		</li>
+      		
+		</ul>
+	</div>
+
+
+      
+
+      
+      <div class="clearfix"></div>
+    </div>
+  </div>
+</article>
+
+<aside class="wrap-side-operation">
+    <div class="mod-side-operation">
+        
+        
+    </div>
+</aside>
+
+
+
+
+  
+    <article id="post-springmvc-install" class="article article-type-post  article-index" itemscope itemprop="blogPost">
+  <div class="article-inner">
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="/2026/12/03/springmvc-install/">Spring MVC 5.2.18 安装教程：不用 Spring Boot 的搭法</a>
+    </h1>
+  
+
+        
+        <a href="/2026/12/03/springmvc-install/" class="archive-article-date">
+  	<time datetime="2026-12-03T02:00:00.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-12-03</time>
+</a>
+        
+      </header>
+    
+    <div class="article-entry" itemprop="articleBody">
+      
+        <p>Spring MVC 不是“装”出来的，而是拉依赖、写 <code>web.xml</code>、丢进 Tomcat 跑起来。真正容易错的是版本组合：5.2.18 属于 <code>javax</code> 时代，一旦手滑引了 Spring 6，整包 import 全废。</p>
+        
+          <a class="article-more-a" href="/2026/12/03/springmvc-install/#more">阅读全文 >></a>
+        
+      
+
+      
+    </div>
+    <div class="article-info article-info-index">
+      
+      
+	<div class="article-tag tagcloud">
+		<i class="icon-price-tags icon"></i>
+		<ul class="article-tag-list">
+			 
+        		<li class="article-tag-list-item">
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">全栈手册</a>
+        		</li>
+      		 
+        		<li class="article-tag-list-item">
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">JavaWeb</a>
+        		</li>
+      		 
+        		<li class="article-tag-list-item">
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color2">Spring</a>
+        		</li>
+      		
+		</ul>
+	</div>
+
+      
+	<div class="article-category tagcloud">
+		<i class="icon-book icon"></i>
+		<ul class="article-tag-list">
+			 
+        		<li class="article-tag-list-item">
+        			<a href="/categories/环境搭建//" class="article-tag-list-link color5">环境搭建</a>
+        		</li>
+      		
+		</ul>
+	</div>
+
+
+      
+
+      
+      <div class="clearfix"></div>
+    </div>
+  </div>
+</article>
+
+<aside class="wrap-side-operation">
+    <div class="mod-side-operation">
+        
+        
+    </div>
+</aside>
+
+
+
+
+  
+    <article id="post-maven-npm-install" class="article article-type-post  article-index" itemscope itemprop="blogPost">
+  <div class="article-inner">
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="/2026/12/03/maven-npm-install/">Maven 3.9 与 npm 安装教程：把构建工具一次配齐</a>
+    </h1>
+  
+
+        
+        <a href="/2026/12/03/maven-npm-install/" class="archive-article-date">
+  	<time datetime="2026-12-03T01:30:00.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-12-03</time>
+</a>
+        
+      </header>
+    
+    <div class="article-entry" itemprop="articleBody">
+      
+        <p>后端靠 Maven 拉依赖、打 war，前端靠 npm 装包、出 <code>dist</code>。这两个工具本身不写业务代码，但依赖下不下来、包打不出来，基本都是它们没配好。</p>
+        
+          <a class="article-more-a" href="/2026/12/03/maven-npm-install/#more">阅读全文 >></a>
+        
+      
+
+      
+    </div>
+    <div class="article-info article-info-index">
+      
+      
+	<div class="article-tag tagcloud">
+		<i class="icon-price-tags icon"></i>
+		<ul class="article-tag-list">
+			 
+        		<li class="article-tag-list-item">
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">全栈手册</a>
+        		</li>
+      		 
+        		<li class="article-tag-list-item">
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">Windows</a>
+        		</li>
+      		 
+        		<li class="article-tag-list-item">
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color1">Maven</a>
+        		</li>
+      		 
+        		<li class="article-tag-list-item">
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color4">npm</a>
+        		</li>
+      		
+		</ul>
+	</div>
+
+      
+	<div class="article-category tagcloud">
+		<i class="icon-book icon"></i>
+		<ul class="article-tag-list">
+			 
+        		<li class="article-tag-list-item">
+        			<a href="/categories/环境搭建//" class="article-tag-list-link color5">环境搭建</a>
+        		</li>
+      		
+		</ul>
+	</div>
+
+
+      
+
+      
+      <div class="clearfix"></div>
+    </div>
+  </div>
+</article>
+
+<aside class="wrap-side-operation">
+    <div class="mod-side-operation">
+        
+        
+    </div>
+</aside>
+
+
+
+
+  
+    <article id="post-jdk9-install" class="article article-type-post  article-index" itemscope itemprop="blogPost">
+  <div class="article-inner">
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="/2026/12/03/jdk9-install/">JDK 9 安装教程：给项目标准环境配一套能用的 Java</a>
+    </h1>
+  
+
+        
+        <a href="/2026/12/03/jdk9-install/" class="archive-article-date">
+  	<time datetime="2026-12-03T01:00:00.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-12-03</time>
+</a>
+        
+      </header>
+    
+    <div class="article-entry" itemprop="articleBody">
+      
+        <p>这套项目锁的是 Java 9，不是因为它新，而是因为线上就是 9。版本装错，后面 Maven、Tomcat、IDEA 会一路跟着歪，<code>UnsupportedClassVersionError</code> 只是第一个报警。</p>
+        
+          <a class="article-more-a" href="/2026/12/03/jdk9-install/#more">阅读全文 >></a>
+        
+      
+
+      
+    </div>
+    <div class="article-info article-info-index">
+      
+      
+	<div class="article-tag tagcloud">
+		<i class="icon-price-tags icon"></i>
+		<ul class="article-tag-list">
+			 
+        		<li class="article-tag-list-item">
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">全栈手册</a>
+        		</li>
+      		 
         		<li class="article-tag-list-item">
         			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">Windows</a>
         		</li>
@@ -264,29 +518,29 @@
 
 
   
-    <article id="post-tomcat-install" class="article article-type-post  article-index" itemscope itemprop="blogPost">
+    <article id="post-party-games" class="article article-type-post  article-index" itemscope itemprop="blogPost">
   <div class="article-inner">
     
       <header class="article-header">
         
   
     <h1 itemprop="name">
-      <a class="article-title" href="/2026/11/27/tomcat-install/">Tomcat 安装与部署（9 / 10.1 怎么选）</a>
+      <a class="article-title" href="/2026/12/02/party-games/">聚会不知道玩什么？Cabo、以色列麻将和另外四款闭眼开</a>
     </h1>
   
 
         
-        <a href="/2026/11/27/tomcat-install/" class="archive-article-date">
-  	<time datetime="2026-11-27T01:30:00.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-11-27</time>
+        <a href="/2026/12/02/party-games/" class="archive-article-date">
+  	<time datetime="2026-12-02T15:20:00.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-12-02</time>
 </a>
         
       </header>
     
     <div class="article-entry" itemprop="articleBody">
       
-        <p>Tomcat 本身是个绿色包，解压、配一个 <code>JAVA_HOME</code>、双击 <code>startup.bat</code> 就能跑。真正需要想清楚的是<strong>选哪个大版本</strong>——这一步选错，后面 <code>javax</code> 和 <code>jakarta</code> 的报错会让你怀疑人生。</p>
+        <p>聚会最容易冷场的时刻，不是没人说话，是”玩点什么”问了三次没人接。这里记六款真正能开局、规则十分钟能讲完的游戏，按人数和”要不要动脑”排好，照着选就行。</p>
         
-          <a class="article-more-a" href="/2026/11/27/tomcat-install/#more">阅读全文 >></a>
+          <a class="article-more-a" href="/2026/12/02/party-games/#more">阅读全文 >></a>
         
       
 
@@ -300,15 +554,15 @@
 		<ul class="article-tag-list">
 			 
         		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">JavaWeb</a>
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">桌游</a>
         		</li>
       		 
         		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">Windows</a>
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">聚会</a>
         		</li>
       		 
         		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color2">Tomcat</a>
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">Cabo</a>
         		</li>
       		
 		</ul>
@@ -320,7 +574,7 @@
 		<ul class="article-tag-list">
 			 
         		<li class="article-tag-list-item">
-        			<a href="/categories/环境搭建//" class="article-tag-list-link color5">环境搭建</a>
+        			<a href="/categories/游戏//" class="article-tag-list-link color3">游戏</a>
         		</li>
       		
 		</ul>
@@ -346,29 +600,29 @@
 
 
   
-    <article id="post-idea-install" class="article article-type-post  article-index" itemscope itemprop="blogPost">
+    <article id="post-tool-picks" class="article article-type-post  article-index" itemscope itemprop="blogPost">
   <div class="article-inner">
     
       <header class="article-header">
         
   
     <h1 itemprop="name">
-      <a class="article-title" href="/2026/11/26/idea-install/">IntelliJ IDEA 安装与调优（社区版够用吗）</a>
+      <a class="article-title" href="/2026/12/02/tool-picks/">装机先装这六个小工具：Everything、草料二维码、秘塔写作猫</a>
     </h1>
   
 
         
-        <a href="/2026/11/26/idea-install/" class="archive-article-date">
-  	<time datetime="2026-11-26T01:30:00.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-11-26</time>
+        <a href="/2026/12/02/tool-picks/" class="archive-article-date">
+  	<time datetime="2026-12-02T15:10:00.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-12-02</time>
 </a>
         
       </header>
     
     <div class="article-entry" itemprop="articleBody">
       
-        <p>IDEA 有两个版本：免费的 Community（社区版）和收费的 Ultimate（旗舰版）。做纯 Java &#x2F; Maven 后端，社区版能干 90% 的活；一旦要写 Spring、JavaWeb、前端框架，旗舰版才认那些框架配置。</p>
+        <p>电脑重装完，浏览器、输入法、办公三件套装好之后，真正决定日常顺手程度的，是下面这几样小东西。它们的共同点是：体积小、不弹广告、解决一个很具体的问题。</p>
         
-          <a class="article-more-a" href="/2026/11/26/idea-install/#more">阅读全文 >></a>
+          <a class="article-more-a" href="/2026/12/02/tool-picks/#more">阅读全文 >></a>
         
       
 
@@ -381,10 +635,6 @@
 		<i class="icon-price-tags icon"></i>
 		<ul class="article-tag-list">
 			 
-        		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">IDEA</a>
-        		</li>
-      		 
         		<li class="article-tag-list-item">
         			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">工具</a>
         		</li>
@@ -392,6 +642,10 @@
         		<li class="article-tag-list-item">
         			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">Windows</a>
         		</li>
+      		 
+        		<li class="article-tag-list-item">
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">效率</a>
+        		</li>
       		
 		</ul>
 	</div>
@@ -402,7 +656,7 @@
 		<ul class="article-tag-list">
 			 
         		<li class="article-tag-list-item">
-        			<a href="/categories/环境搭建//" class="article-tag-list-link color5">环境搭建</a>
+        			<a href="/categories/工具推荐//" class="article-tag-list-link color5">工具推荐</a>
         		</li>
       		
 		</ul>
@@ -428,29 +682,32 @@
 
 
   
-    <article id="post-navicat-install" class="article article-type-post  article-index" itemscope itemprop="blogPost">
+    <article id="post-site-reboot" class="article article-type-post  article-index" itemscope itemprop="blogPost">
   <div class="article-inner">
     
       <header class="article-header">
         
   
     <h1 itemprop="name">
-      <a class="article-title" href="/2026/11/25/navicat-install/">Navicat 安装与连接 MySQL（含免费替代方案）</a>
+      <a class="article-title" href="/2026/12/02/site-reboot/">站点重启：从 Hexo 模板到深空科幻皮肤</a>
     </h1>
   
 
         
-        <a href="/2026/11/25/navicat-install/" class="archive-article-date">
-  	<time datetime="2026-11-25T01:30:00.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-11-25</time>
+        <a href="/2026/12/02/site-reboot/" class="archive-article-date">
+  	<time datetime="2026-12-02T02:30:00.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-12-02</time>
 </a>
         
       </header>
     
     <div class="article-entry" itemprop="articleBody">
       
-        <p>Navicat 的价值只有一句话：<strong>把「改个数据」这件事变得不需要写 SQL</strong>。表设计、数据编辑、导入导出、备份还原、SSH 隧道，点点鼠标就完事。</p>
+        <p>这个仓库放了一堆模板文件很久了：<code>title</code> 还叫 again，头像空着，RSS 和部署插件都没装。趁着这次整理，把站点从「能跑」改成「能看、能写、能发」。</p>
+<blockquote>
+<p><strong>一句话总结</strong>：配置补全、皮肤重做、内容归位、流程写死成一份手册。</p>
+</blockquote>
         
-          <a class="article-more-a" href="/2026/11/25/navicat-install/#more">阅读全文 >></a>
+          <a class="article-more-a" href="/2026/12/02/site-reboot/#more">阅读全文 >></a>
         
       
 
@@ -464,15 +721,15 @@
 		<ul class="article-tag-list">
 			 
         		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color1">MySQL</a>
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">Hexo</a>
         		</li>
       		 
         		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">Navicat</a>
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color1">Yilia</a>
         		</li>
       		 
         		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color1">数据库工具</a>
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">折腾</a>
         		</li>
       		
 		</ul>
@@ -484,7 +741,7 @@
 		<ul class="article-tag-list">
 			 
         		<li class="article-tag-list-item">
-        			<a href="/categories/环境搭建//" class="article-tag-list-link color5">环境搭建</a>
+        			<a href="/categories/建站//" class="article-tag-list-link color3">建站</a>
         		</li>
       		
 		</ul>
@@ -510,29 +767,29 @@
 
 
   
-    <article id="post-office-install" class="article article-type-post  article-index" itemscope itemprop="blogPost">
+    <article id="post-springboot-config" class="article article-type-post  article-index" itemscope itemprop="blogPost">
   <div class="article-inner">
     
       <header class="article-header">
         
   
     <h1 itemprop="name">
-      <a class="article-title" href="/2026/11/24/office-install/">Office 正版安装与部署工具（ODT）</a>
+      <a class="article-title" href="/2026/12/02/springboot-config/">Spring Boot 配置与使用（从骨架到打包上线）</a>
     </h1>
   
 
         
-        <a href="/2026/11/24/office-install/" class="archive-article-date">
-  	<time datetime="2026-11-24T01:30:00.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-11-24</time>
+        <a href="/2026/12/02/springboot-config/" class="archive-article-date">
+  	<time datetime="2026-12-02T01:00:00.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-12-02</time>
 </a>
         
       </header>
     
     <div class="article-entry" itemprop="articleBody">
       
-        <p>Office 装不上、装完激活失败、装了两个版本互相打架——基本都是「安装方式」的问题。微软现在的主推方式是 <strong>Microsoft 365 订阅</strong> 和 <strong>Office Deployment Tool（ODT）</strong>，用 ODT 装能做到干净、可控、可批量。</p>
+        <p>Spring Boot 的好处是「零 XML」：一个 <code>application.yml</code> 把数据源、端口、日志全配完，<code>main</code> 方法一跑就是一个能对外服务的进程。但「简单」不等于「不用懂」——不理解自动配置的边界，报错时依然抓瞎。</p>
         
-          <a class="article-more-a" href="/2026/11/24/office-install/#more">阅读全文 >></a>
+          <a class="article-more-a" href="/2026/12/02/springboot-config/#more">阅读全文 >></a>
         
       
 
@@ -546,15 +803,15 @@
 		<ul class="article-tag-list">
 			 
         		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">Windows</a>
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">Java</a>
         		</li>
       		 
         		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color2">Office</a>
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">MyBatis</a>
         		</li>
       		 
         		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">办公软件</a>
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color2">Spring Boot</a>
         		</li>
       		
 		</ul>
@@ -566,93 +823,7 @@
 		<ul class="article-tag-list">
 			 
         		<li class="article-tag-list-item">
-        			<a href="/categories/环境搭建//" class="article-tag-list-link color5">环境搭建</a>
-        		</li>
-      		
-		</ul>
-	</div>
-
-
-      
-
-      
-      <div class="clearfix"></div>
-    </div>
-  </div>
-</article>
-
-<aside class="wrap-side-operation">
-    <div class="mod-side-operation">
-        
-        
-    </div>
-</aside>
-
-
-
-
-  
-    <article id="post-md文件如何编写" class="article article-type-post  article-index" itemscope itemprop="blogPost">
-  <div class="article-inner">
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="article-title" href="/2021/04/28/md%E6%96%87%E4%BB%B6%E5%A6%82%E4%BD%95%E7%BC%96%E5%86%99/">md文件如何编写</a>
-    </h1>
-  
-
-        
-        <a href="/2021/04/28/md%E6%96%87%E4%BB%B6%E5%A6%82%E4%BD%95%E7%BC%96%E5%86%99/" class="archive-article-date">
-  	<time datetime="2021-04-28T06:30:52.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2021-04-28</time>
-</a>
-        
-      </header>
-    
-    <div class="article-entry" itemprop="articleBody">
-      
-        <p>这篇是写给自己的备忘：Hexo 里一篇文章由「front-matter（头部配置）」+「正文」两部分组成，正文用 Markdown 写，需要更花哨的效果时再用 Hexo 的标签插件。</p>
-        
-          <a class="article-more-a" href="/2021/04/28/md%E6%96%87%E4%BB%B6%E5%A6%82%E4%BD%95%E7%BC%96%E5%86%99/#more">阅读全文 >></a>
-        
-      
-
-      
-    </div>
-    <div class="article-info article-info-index">
-      
-      
-	<div class="article-tag tagcloud">
-		<i class="icon-price-tags icon"></i>
-		<ul class="article-tag-list">
-			 
-        		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">编程</a>
-        		</li>
-      		 
-        		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">博客</a>
-        		</li>
-      		 
-        		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">学习</a>
-        		</li>
-      		 
-        		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color4">Markdown</a>
-        		</li>
-      		
-		</ul>
-	</div>
-
-      
-	<div class="article-category tagcloud">
-		<i class="icon-book icon"></i>
-		<ul class="article-tag-list">
-			 
-        		<li class="article-tag-list-item">
-        			<a href="/categories/技术笔记//" class="article-tag-list-link color5">技术笔记</a>
+        			<a href="/categories/框架实战//" class="article-tag-list-link color5">框架实战</a>
         		</li>
       		
 		</ul>
@@ -680,7 +851,7 @@
   
   
     <nav id="page-nav">
-      <a class="extend prev" rel="prev" href="/page/3/">&laquo; Prev</a><a class="page-number" href="/">1</a><a class="page-number" href="/page/2/">2</a><a class="page-number" href="/page/3/">3</a><span class="page-number current">4</span>
+      <a class="extend prev" rel="prev" href="/page/3/">&laquo; Prev</a><a class="page-number" href="/">1</a><a class="page-number" href="/page/2/">2</a><a class="page-number" href="/page/3/">3</a><span class="page-number current">4</span><a class="page-number" href="/page/5/">5</a><a class="extend next" rel="next" href="/page/5/">Next &raquo;</a>
     </nav>
   
 
@@ -794,6 +965,10 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color5">版本控制</a>
+              </li>
+             
+              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color3">MyBatis</a>
               </li>
              
@@ -818,11 +993,23 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color2">Tomcat</a>
+                <a href="javascript:void(0)" class="js-tag color4">Git</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color4">SVN</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color5">游戏推荐</a>
               </li>
              
               <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color2">Spring</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color2">Tomcat</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -870,11 +1057,7 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color3">Navicat</a>
-              </li>
-             
-              <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color1">数据库工具</a>
+                <a href="javascript:void(0)" class="js-tag color3">手游</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -887,6 +1070,14 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
              
               <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color5">Cabo</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">Navicat</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color1">数据库工具</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -914,7 +1105,35 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">旅行</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color1">Excel</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">模板</a>
+              </li>
+             
+              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color3">效率</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color5">单机游戏</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color1">Steam</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color5">网页游戏</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">怀旧</a>
               </li>
             
             <div class="clearfix"></div>
