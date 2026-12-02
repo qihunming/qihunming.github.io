@@ -10,6 +10,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
   <meta name="theme-color" content="#04060e">
   <meta name="color-scheme" content="dark">
+  <script>window.SCIFI_ROOT = '/';</script>
+  <script>
+    /* 首屏就按本地时间定配色，避免闪一下默认色 */
+    (function () {
+      var h = new Date().getHours();
+      var p = (h >= 5 && h < 8) ? 'dawn' : (h >= 8 && h < 17) ? 'day' : (h >= 17 && h < 20) ? 'dusk' : 'night';
+      document.documentElement.setAttribute('data-period', p);
+      var color = { dawn: '#0a0718', day: '#050b18', dusk: '#0c0712', night: '#04060e' }[p];
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', color);
+    })();
+  </script>
   <meta name="description" content="记录 Java、Vue、运维折腾与日常思考的个人博客">
 <meta property="og:type" content="website">
 <meta property="og:title" content="分类">
@@ -173,9 +185,19 @@
             
 <div class="scifi-index">
   <h2 class="scifi-index__title">分类</h2>
-  <p class="scifi-index__desc">共 2 个分类 · 按文章数量排序</p>
+  <p class="scifi-index__desc">共 4 个分类 · 按文章数量排序</p>
   
     <div class="scifi-index__list">
+      
+        <a class="scifi-chip" href="/categories/%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/">
+          <span>环境搭建</span>
+          <span class="scifi-chip__count">5</span>
+        </a>
+      
+        <a class="scifi-chip" href="/categories/%E6%A1%86%E6%9E%B6%E5%AE%9E%E6%88%98/">
+          <span>框架实战</span>
+          <span class="scifi-chip__count">2</span>
+        </a>
       
         <a class="scifi-chip" href="/categories/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0/">
           <span>技术笔记</span>
@@ -285,6 +307,18 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
           <ul class="article-tag-list" q-show="showTags">
              
               <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">Windows</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">MyBatis</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color5">Java</a>
+              </li>
+             
+              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color3">编程</a>
               </li>
              
@@ -301,6 +335,14 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color5">IDEA</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">工具</a>
+              </li>
+             
+              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color5">Hexo</a>
               </li>
              
@@ -310,6 +352,54 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
              
               <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color3">折腾</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color2">Office</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color5">办公软件</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">Navicat</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color1">MySQL</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color1">数据库工具</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color4">SSM</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color2">Spring</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color1">Maven</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color2">Spring Boot</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color4">JDK</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color2">Tomcat</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">JavaWeb</a>
               </li>
             
             <div class="clearfix"></div>
@@ -380,7 +470,7 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
     
     	<section class="tools-section tools-section-me" q-show="aboutme">
   	  	
-  	  		<div class="aboutme-wrap" id="js-aboutme">这里是 qihun 的自留地<br><br>写代码，也写折腾的过程<br>Java · Vue · 一点点运维<br><br>内容按「建站 / 技术笔记 / 项目复盘 / 生活随笔」分类</div>
+  	  		<div class="aboutme-wrap" id="js-aboutme">这里是 qihun 的自留地<br><br>写代码，也写折腾的过程<br>Java · Vue · 一点点运维<br><br>内容按「建站 / 技术笔记 / 环境搭建 / 框架实战」分类</div>
   	  	
     	</section>
     

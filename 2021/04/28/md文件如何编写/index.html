@@ -10,6 +10,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
   <meta name="theme-color" content="#04060e">
   <meta name="color-scheme" content="dark">
+  <script>window.SCIFI_ROOT = '/';</script>
+  <script>
+    /* 首屏就按本地时间定配色，避免闪一下默认色 */
+    (function () {
+      var h = new Date().getHours();
+      var p = (h >= 5 && h < 8) ? 'dawn' : (h >= 8 && h < 17) ? 'day' : (h >= 17 && h < 20) ? 'dusk' : 'night';
+      document.documentElement.setAttribute('data-period', p);
+      var color = { dawn: '#0a0718', day: '#050b18', dusk: '#0c0712', night: '#04060e' }[p];
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', color);
+    })();
+  </script>
   <meta name="description" content="这篇是写给自己的备忘：Hexo 里一篇文章由「front-matter（头部配置）」+「正文」两部分组成，正文用 Markdown 写，需要更花哨的效果时再用 Hexo 的标签插件。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="md文件如何编写">
@@ -393,11 +405,11 @@
   
 <nav id="article-nav">
   
-    <a href="/2026/12/02/site-reboot/" id="article-nav-newer" class="article-nav-link-wrap">
+    <a href="/2026/11/24/office-install/" id="article-nav-newer" class="article-nav-link-wrap">
       <i class="icon-circle-left"></i>
       <div class="article-nav-title">
         
-          站点重启：从 Hexo 模板到深空科幻皮肤
+          Office 正版安装与部署工具（ODT）
         
       </div>
     </a>
@@ -409,28 +421,6 @@
 <aside class="wrap-side-operation">
     <div class="mod-side-operation">
         
-        <div class="jump-container" id="js-jump-container" style="display:none;">
-            <a href="javascript:void(0)" class="mod-side-operation__jump-to-top">
-                <i class="icon-font icon-back"></i>
-            </a>
-            <div id="js-jump-plan-container" class="jump-plan-container" style="top: -11px;">
-                <i class="icon-font icon-plane jump-plane"></i>
-            </div>
-        </div>
-        
-        
-        <div class="toc-container tooltip-left">
-            <i class="icon-font icon-category"></i>
-            <div class="tooltip tooltip-east">
-                <span class="tooltip-item">
-                </span>
-                <span class="tooltip-content">
-                    <div class="toc-article">
-                    <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81front-matter%EF%BC%9A%E6%96%87%E7%AB%A0%E7%9A%84%E8%BA%AB%E4%BB%BD%E8%AF%81"><span class="toc-number">1.</span> <span class="toc-text">一、front-matter：文章的身份证</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E6%AD%A3%E6%96%87%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95"><span class="toc-number">2.</span> <span class="toc-text">二、正文基础语法</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81Hexo-%E6%A0%87%E7%AD%BE%E6%8F%92%E4%BB%B6"><span class="toc-number">3.</span> <span class="toc-text">三、Hexo 标签插件</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1%E3%80%81%E5%BC%95%E7%94%A8%E5%9D%97%EF%BC%88blockquote%EF%BC%89"><span class="toc-number">3.1.</span> <span class="toc-text">1、引用块（blockquote）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2%E3%80%81%E4%BB%A3%E7%A0%81%E5%9D%97%EF%BC%88codeblock%EF%BC%89"><span class="toc-number">3.2.</span> <span class="toc-text">2、代码块（codeblock）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3%E3%80%81%E5%9B%BE%E7%89%87%EF%BC%88image%EF%BC%89"><span class="toc-number">3.3.</span> <span class="toc-text">3、图片（image）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4%E3%80%81%E9%93%BE%E6%8E%A5%EF%BC%88link%EF%BC%89"><span class="toc-number">3.4.</span> <span class="toc-text">4、链接（link）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5%E3%80%81%E5%8E%9F%E6%A0%B7%E8%BE%93%E5%87%BA%EF%BC%88raw%EF%BC%89"><span class="toc-number">3.5.</span> <span class="toc-text">5、原样输出（raw）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E5%86%99%E6%96%87%E7%AB%A0%E6%97%B6%E7%9A%84%E5%87%A0%E4%B8%AA%E7%BA%A6%E5%AE%9A"><span class="toc-number">4.</span> <span class="toc-text">四、写文章时的几个约定</span></a></li></ol>
-                    </div>
-                </span>
-            </div>
-        </div>
         
     </div>
 </aside>
@@ -442,6 +432,60 @@
   
 
   
+
+  
+
+  
+  
+
+<section class="scifi-related">
+  <div class="related-head">继续阅读 / related</div>
+  <div class="related-list">
+    
+    <a class="related-item" href="/2026/12/02/site-reboot/">
+      <span class="related-title">站点重启：从 Hexo 模板到深空科幻皮肤</span>
+      <span class="related-meta">2026-12-02 · 建站</span>
+    </a>
+    
+    <a class="related-item" href="/2026/12/02/springboot-config/">
+      <span class="related-title">Spring Boot 配置与使用（从骨架到打包上线）</span>
+      <span class="related-meta">2026-12-02 · 框架实战</span>
+    </a>
+    
+    <a class="related-item" href="/2026/11/30/ssm-config/">
+      <span class="related-title">SSM 项目配置全流程（Spring + SpringMVC + MyBatis）</span>
+      <span class="related-meta">2026-11-30 · 框架实战</span>
+    </a>
+    
+  </div>
+</section>
+
+
+  
+
+  
+  
+<div class="giscus-wrap">
+  <div class="giscus-title">评论区 / comments</div>
+  <div class="giscus"></div>
+  <script src="https://giscus.app/client.js"
+    data-repo="qihunming/qihunming.github.io"
+    data-repo-id="MDEwOlJlcG9zaXRvcnkyMzAwNjExMDA="
+    data-category="General"
+    data-category-id="DIC_kwDODbZ0LM4DMeaU"
+    data-mapping="pathname"
+    data-strict="0"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="top"
+    data-theme="dark"
+    data-lang="zh-CN"
+    data-loading="lazy"
+    crossorigin="anonymous"
+    async>
+  </script>
+</div>
+
 
   
 
@@ -541,6 +585,18 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
           <ul class="article-tag-list" q-show="showTags">
              
               <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">Windows</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">MyBatis</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color5">Java</a>
+              </li>
+             
+              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color3">编程</a>
               </li>
              
@@ -557,6 +613,14 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color5">IDEA</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">工具</a>
+              </li>
+             
+              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color5">Hexo</a>
               </li>
              
@@ -566,6 +630,54 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
              
               <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color3">折腾</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color2">Office</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color5">办公软件</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">Navicat</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color1">MySQL</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color1">数据库工具</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color4">SSM</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color2">Spring</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color1">Maven</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color2">Spring Boot</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color4">JDK</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color2">Tomcat</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">JavaWeb</a>
               </li>
             
             <div class="clearfix"></div>
@@ -636,7 +748,7 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
     
     	<section class="tools-section tools-section-me" q-show="aboutme">
   	  	
-  	  		<div class="aboutme-wrap" id="js-aboutme">这里是 qihun 的自留地<br><br>写代码，也写折腾的过程<br>Java · Vue · 一点点运维<br><br>内容按「建站 / 技术笔记 / 项目复盘 / 生活随笔」分类</div>
+  	  		<div class="aboutme-wrap" id="js-aboutme">这里是 qihun 的自留地<br><br>写代码，也写折腾的过程<br>Java · Vue · 一点点运维<br><br>内容按「建站 / 技术笔记 / 环境搭建 / 框架实战」分类</div>
   	  	
     	</section>
     

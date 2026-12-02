@@ -20,6 +20,58 @@
   --text-dim:  #8b9ab3;
   --title:     #eaf4ff;
   --mono:      Menlo, Monaco, "Andale Mono", "lucida console", "Courier New", monospace;
+
+  /* 会被时间段覆盖的星空色，见下方 data-period 区块 */
+  --sky-1:      rgba(34, 211, 238, .26);
+  --sky-2:      rgba(139, 92, 246, .34);
+  --sky-3:      rgba(244, 114, 182, .16);
+  --vignette:   rgba(2, 4, 10, .92);
+  --grid:       rgba(120, 180, 255, .035);
+  --left-1:     rgba(9, 13, 28, .96);
+  --left-2:     rgba(6, 9, 18, .97);
+  --left-glow-1: rgba(34, 211, 238, .26);
+  --left-glow-2: rgba(139, 92, 246, .32);
+}
+
+/* ---------- 0.1 时间段配色：凌晨 / 白天 / 黄昏 / 深夜 ---------- */
+html[data-period="dawn"] {
+  --bg-deep:    #0a0718;
+  --sky-1:      rgba(244, 114, 182, .44);
+  --sky-2:      rgba(139, 92, 246, .50);
+  --sky-3:      rgba(251, 191, 36, .26);
+  --vignette:   rgba(6, 3, 14, .90);
+  --left-1:     rgba(20, 10, 36, .96);
+  --left-2:     rgba(10, 6, 22, .97);
+  --left-glow-1: rgba(244, 114, 182, .40);
+  --left-glow-2: rgba(251, 191, 36, .26);
+}
+html[data-period="day"] {
+  --bg-deep:    #050b18;
+  --sky-1:      rgba(56, 189, 248, .46);
+  --sky-2:      rgba(59, 130, 246, .36);
+  --sky-3:      rgba(34, 211, 238, .28);
+  --vignette:   rgba(3, 8, 18, .86);
+  --left-1:     rgba(8, 18, 36, .96);
+  --left-2:     rgba(5, 11, 24, .97);
+  --left-glow-1: rgba(56, 189, 248, .42);
+  --left-glow-2: rgba(59, 130, 246, .30);
+}
+html[data-period="dusk"] {
+  --bg-deep:    #0c0712;
+  --sky-1:      rgba(251, 146, 60, .52);
+  --sky-2:      rgba(244, 114, 182, .40);
+  --sky-3:      rgba(139, 92, 246, .30);
+  --vignette:   rgba(8, 4, 10, .90);
+  --left-1:     rgba(26, 10, 20, .96);
+  --left-2:     rgba(10, 5, 12, .97);
+  --left-glow-1: rgba(251, 146, 60, .46);
+  --left-glow-2: rgba(244, 114, 182, .32);
+}
+html[data-period="night"] {
+  --bg-deep:    #04060e;
+  --sky-1:      rgba(34, 211, 238, .22);
+  --sky-2:      rgba(139, 92, 246, .34);
+  --sky-3:      rgba(244, 114, 182, .14);
 }
 
 /* ---------- 1. 星域背景 ---------- */
@@ -27,20 +79,21 @@ html {
   background-color: var(--bg-deep);
   background-image:
     /* 暗角，让边缘沉下去 */
-    radial-gradient(150% 100% at 50% 0%, rgba(4, 6, 14, 0) 30%, rgba(2, 4, 10, .92) 100%),
-    /* 三团星云 */
-    radial-gradient(58% 42% at 10% 6%,  rgba(34, 211, 238, .16), transparent 70%),
-    radial-gradient(52% 40% at 92% 14%, rgba(139, 92, 246, .20), transparent 70%),
-    radial-gradient(66% 46% at 72% 96%, rgba(244, 114, 182, .08), transparent 70%),
+    radial-gradient(150% 100% at 50% 0%, rgba(4, 6, 14, 0) 30%, var(--vignette) 100%),
+    /* 三团星云（颜色随时间段变化） */
+    radial-gradient(58% 42% at 10% 6%,  var(--sky-1), transparent 70%),
+    radial-gradient(52% 40% at 92% 14%, var(--sky-2), transparent 70%),
+    radial-gradient(66% 46% at 72% 96%, var(--sky-3), transparent 70%),
     /* HUD 网格 */
-    linear-gradient(rgba(120, 180, 255, .035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(120, 180, 255, .035) 1px, transparent 1px),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px),
     linear-gradient(var(--bg-deep), var(--bg-deep));
   background-size:
     100% 100%, 100% 100%, 100% 100%, 100% 100%,
     64px 64px, 64px 64px, 100% 100%;
   background-attachment: fixed;
   min-height: 100%;
+  transition: background-color 1.4s ease;
 }
 
 body {
@@ -75,11 +128,12 @@ body {
 /* ---------- 2. 左栏（个人信息） ---------- */
 body .left-col {
   background:
-    radial-gradient(85% 38% at 18% 0%, rgba(34, 211, 238, .16), transparent 70%),
-    radial-gradient(80% 34% at 82% 6%, rgba(139, 92, 246, .2), transparent 70%),
-    linear-gradient(180deg, rgba(9, 13, 28, .96) 0%, rgba(6, 9, 18, .97) 100%);
+    radial-gradient(85% 38% at 18% 0%, var(--left-glow-1), transparent 70%),
+    radial-gradient(80% 34% at 82% 6%, var(--left-glow-2), transparent 70%),
+    linear-gradient(180deg, var(--left-1) 0%, var(--left-2) 100%);
   border-right: 1px solid var(--line-soft);
   box-shadow: 30px 0 60px -40px #000;
+  transition: background 1.4s ease;
 }
 body .left-col.show {
   box-shadow: 0 0 60px rgba(0, 0, 0, .8), inset -1px 0 0 rgba(34, 211, 238, .15);
@@ -768,4 +822,309 @@ body .wrap-side-operation .icon-back:hover {
   body .left-col .profilepic::before { animation: none; }
   body .article,
   body .article:hover { transform: none; }
+}
+
+/* =============================================================
+   11. 阅读增强：进度条 / 目录 / 复制按钮 / 阅读时长 / 评论
+   ============================================================= */
+
+/* 顶部阅读进度条 */
+#scifi-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  z-index: 9999;
+  background: linear-gradient(90deg, var(--cyan), var(--violet), var(--pink));
+  box-shadow: 0 0 12px rgba(34, 211, 238, .55);
+  transition: width .1s linear;
+  pointer-events: none;
+}
+
+/* 文章阅读时长小标签 */
+.scifi-readtime {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 18px;
+  padding: 3px 12px;
+  font-size: 12px;
+  letter-spacing: .04em;
+  color: var(--cyan);
+  background: rgba(34, 211, 238, .08);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+/* 右侧悬浮目录 */
+#scifi-toc {
+  position: fixed;
+  top: 108px;
+  right: 22px;
+  width: 208px;
+  max-height: calc(100vh - 200px);
+  overflow: auto;
+  padding: 14px 16px 16px;
+  z-index: 900;
+  background: linear-gradient(180deg, rgba(14, 22, 42, .92), rgba(8, 13, 26, .94));
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 24px 60px -34px #000, inset 0 1px 0 rgba(255, 255, 255, .05);
+  -webkit-backdrop-filter: blur(12px);
+          backdrop-filter: blur(12px);
+}
+#scifi-toc .toc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 12px;
+  letter-spacing: .18em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+#scifi-toc .toc-head::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  margin-left: 10px;
+  background: linear-gradient(90deg, var(--line), transparent);
+}
+#scifi-toc a {
+  display: block;
+  padding: 5px 8px;
+  margin: 2px 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #a9bbd6;
+  border-left: 2px solid transparent;
+  border-radius: 0 6px 6px 0;
+  transition: all .2s ease;
+}
+#scifi-toc a:hover { color: var(--title); background: rgba(34, 211, 238, .08); }
+#scifi-toc a.lv3 { padding-left: 20px; font-size: 12.5px; color: var(--text-dim); }
+#scifi-toc a.active {
+  color: var(--cyan);
+  border-left-color: var(--cyan);
+  background: rgba(34, 211, 238, .10);
+}
+#scifi-toc::-webkit-scrollbar { width: 4px; }
+@media (max-width: 1559px) { #scifi-toc { display: none; } }
+
+/* 宽屏时给右侧留出目录的呼吸位，避免目录压住正文 */
+@media (min-width: 1560px) {
+  body .article-type-post { margin-right: 250px; }
+}
+
+/* 目录跳转时给标题留出顶部空间 */
+body .article-entry h2,
+body .article-entry h3 { scroll-margin-top: 84px; }
+
+/* 代码块复制按钮 */
+body .article-entry figure.highlight { position: relative; }
+.scifi-copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  padding: 3px 10px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--cyan);
+  background: rgba(4, 10, 22, .8);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+  opacity: .55;
+  transition: all .18s ease;
+}
+.scifi-copy:hover { opacity: 1; color: var(--title); border-color: var(--cyan); }
+.scifi-copy.done { color: #6ee7b7; border-color: rgba(110, 231, 183, .5); opacity: 1; }
+
+/* 评论区 */
+.giscus-wrap {
+  margin: 26px 30px 60px;
+  padding: 22px 24px 26px;
+  background: linear-gradient(180deg, rgba(14, 22, 42, .78), rgba(8, 13, 26, .84));
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px -30px #000, inset 0 1px 0 rgba(255, 255, 255, .05);
+}
+.giscus-wrap .giscus-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  letter-spacing: .16em;
+  color: var(--cyan);
+  text-transform: uppercase;
+}
+.giscus-wrap .giscus-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--line), transparent);
+}
+.giscus-wrap .giscus-hint {
+  padding: 16px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--text-dim);
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+}
+
+
+/* =============================================================
+   12. 站点功能层
+   相关文章 / 回到顶部 / 站内搜索
+   ============================================================= */
+
+/* 相关文章 */
+.scifi-related {
+  margin: 0 30px 18px;
+  padding: 20px 24px 22px;
+  background: linear-gradient(180deg, rgba(12, 20, 40, .70), rgba(7, 12, 24, .82));
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+}
+.scifi-related .related-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  letter-spacing: .16em;
+  color: var(--cyan);
+  text-transform: uppercase;
+}
+.scifi-related .related-head::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--line), transparent);
+}
+.scifi-related .related-item {
+  display: block;
+  padding: 9px 12px;
+  margin: 6px 0;
+  border: 1px solid transparent;
+  border-left: 2px solid rgba(34, 211, 238, .35);
+  border-radius: 0 8px 8px 0;
+  background: rgba(34, 211, 238, .035);
+  transition: all .2s ease;
+}
+.scifi-related .related-item:hover {
+  background: rgba(34, 211, 238, .10);
+  border-left-color: var(--cyan);
+  transform: translateX(2px);
+}
+.scifi-related .related-title { display: block; font-size: 14.5px; color: var(--title); }
+.scifi-related .related-meta { display: block; margin-top: 3px; font-size: 12px; color: var(--text-dim); }
+
+/* 右侧悬浮按钮 */
+#scifi-top,
+#scifi-search-btn {
+  position: fixed;
+  right: 24px;
+  z-index: 901;
+  width: 42px;
+  height: 42px;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--cyan);
+  background: linear-gradient(180deg, rgba(14, 22, 42, .92), rgba(8, 13, 26, .94));
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 18px 40px -24px #000, inset 0 1px 0 rgba(255, 255, 255, .05);
+  -webkit-backdrop-filter: blur(10px);
+          backdrop-filter: blur(10px);
+  transition: all .22s ease;
+}
+#scifi-search-btn { bottom: 84px; font-size: 20px; }
+#scifi-top { bottom: 138px; }
+#scifi-search-btn:hover,
+#scifi-top:hover { color: #fff; border-color: var(--cyan); box-shadow: 0 0 20px -4px rgba(34, 211, 238, .55); }
+#scifi-top { opacity: 0; visibility: hidden; transform: translateY(10px); }
+#scifi-top.on { opacity: 1; visibility: visible; transform: none; }
+
+/* 站内搜索弹层 */
+#scifi-search {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12vh 20px 0;
+  background: rgba(2, 5, 12, .78);
+  -webkit-backdrop-filter: blur(6px);
+          backdrop-filter: blur(6px);
+}
+#scifi-search.on { display: flex; }
+#scifi-search .search-box {
+  width: 100%;
+  max-width: 640px;
+  max-height: 72vh;
+  overflow: auto;
+  padding: 18px 20px 20px;
+  background: linear-gradient(180deg, rgba(14, 22, 42, .98), rgba(8, 13, 26, .99));
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 40px 90px -40px #000;
+}
+#scifi-search .search-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 12px;
+  letter-spacing: .2em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+#scifi-search .search-close {
+  padding: 0 4px;
+  font-size: 14px;
+  color: var(--text-dim);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+#scifi-search .search-close:hover { color: var(--cyan); }
+#scifi-search input {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 15px;
+  color: var(--title);
+  background: rgba(4, 10, 22, .8);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  outline: none;
+}
+#scifi-search input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(34, 211, 238, .12); }
+#scifi-search .search-list { margin-top: 10px; }
+#scifi-search .search-item {
+  display: block;
+  padding: 9px 12px;
+  margin: 4px 0;
+  border-radius: 8px;
+  transition: background .18s ease;
+}
+#scifi-search .search-item:hover { background: rgba(34, 211, 238, .10); }
+#scifi-search .search-item-title { display: block; font-size: 14.5px; color: var(--title); }
+#scifi-search .search-item-meta { display: block; margin-top: 3px; font-size: 12px; color: var(--text-dim); }
+#scifi-search .search-tip,
+#scifi-search .search-empty { padding: 14px 4px; font-size: 13px; color: var(--text-dim); }
+#scifi-search .search-empty { display: none; }
+
+@media (max-width: 768px) {
+  .scifi-related { margin: 0 16px 16px; padding: 16px 16px 18px; }
+  #scifi-top, #scifi-search-btn { right: 14px; width: 38px; height: 38px; }
+  #scifi-search-btn { bottom: 74px; }
+  #scifi-top { bottom: 122px; }
+  #scifi-search { padding-top: 8vh; }
 }
