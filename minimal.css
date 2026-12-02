@@ -1043,3 +1043,245 @@ body .article-entry .highlight th { background: transparent !important; }
 /* 上下篇链接统一强调色 */
 body .article-nav-link-wrap { color: #0f766e !important; }
 body .article-nav-link-wrap:hover { color: #0b5a54 !important; }
+/* =============================================================
+   15. 轻科技层：网格底 + 角标 + 双色强调（纯 CSS，无动画）
+   ============================================================= */
+:root {
+  --tech-cyan: #0891b2;
+  --tech-edge: #dbe4ea;
+}
+
+html, body { background: #f4f7fb; }
+
+/* 背景：蓝图网格 + 顶部冷光 + 右下微光，固定层不参与滚动重绘 */
+#scifi-bg {
+  display: block !important;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 70% at 50% -12%, rgba(8, 145, 178, .13), transparent 62%),
+    radial-gradient(80% 55% at 100% 104%, rgba(15, 118, 110, .10), transparent 66%),
+    repeating-linear-gradient(0deg, rgba(15, 118, 110, .055) 0 1px, transparent 1px 34px),
+    repeating-linear-gradient(90deg, rgba(15, 118, 110, .055) 0 1px, transparent 1px 34px),
+    linear-gradient(180deg, #f6f9fc 0%, #eef4f8 100%);
+}
+
+/* 左栏：浅钢灰 + 细网格 */
+body .left-col {
+  background:
+    repeating-linear-gradient(0deg, rgba(8, 145, 178, .045) 0 1px, transparent 1px 26px),
+    linear-gradient(180deg, #eef4f8 0%, #f7fafc 100%);
+  border-right: 1px solid var(--tech-edge);
+  box-shadow: none;
+}
+
+/* 头像外圈：双层细环 */
+body .left-col .profilepic {
+  border: 1px solid rgba(15, 118, 110, .45);
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, .85), 0 0 0 6px rgba(8, 145, 178, .18);
+}
+
+/* 卡片：白色 + 顶部冷光 + 四角细标 */
+body .article {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(8, 145, 178, .045) 0%, rgba(255, 255, 255, 0) 34%),
+    #ffffff;
+  border: 1px solid var(--tech-edge);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, .04);
+  overflow: visible;
+}
+body .article::before,
+body .article::after {
+  content: "";
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  display: block;
+  border-style: solid;
+  border-color: rgba(15, 118, 110, .55);
+  pointer-events: none;
+}
+body .article::before { top: -1px; left: -1px; border-width: 1px 0 0 1px; border-radius: 12px 0 0 0; }
+body .article::after { bottom: -1px; right: -1px; border-width: 0 1px 1px 0; border-radius: 0 0 12px 0; }
+body .article:hover {
+  border-color: rgba(15, 118, 110, .42);
+  box-shadow: 0 10px 28px -12px rgba(8, 145, 178, .28);
+}
+
+/* 标题：墨绿到青色的渐变竖条 */
+body .article-title { border-left: 0; padding-left: 14px; position: relative; }
+body .article-title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 4px;
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--cyan), var(--tech-cyan));
+}
+
+/* 标签：等宽字 + 方角 */
+body .article-tag-list .article-tag-list-link {
+  border: 1px solid rgba(15, 118, 110, .26);
+  background: rgba(255, 255, 255, .7);
+  color: #0f766e;
+  border-radius: 3px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .04em;
+}
+body .article-tag-list .article-tag-list-link:hover {
+  background: #0f766e;
+  color: #ffffff;
+  border-color: #0f766e;
+  box-shadow: none;
+}
+
+/* 阅读全文：直角描边按钮 */
+body .article-more-link a {
+  border: 1px solid rgba(15, 118, 110, .38);
+  background: rgba(255, 255, 255, .75);
+  color: #0f766e;
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .06em;
+  box-shadow: none;
+}
+body .article-more-link a:hover {
+  background: #0f766e;
+  color: #ffffff;
+  border-color: #0f766e;
+  box-shadow: 0 4px 14px -6px rgba(15, 118, 110, .5);
+}
+
+/* 分页：修掉“数字看不见”，统一方角 */
+body #page-nav a,
+body #page-nav .extend,
+body #page-nav .page-number {
+  border: 1px solid var(--tech-edge);
+  background: #ffffff;
+  color: #4b5563;
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+body #page-nav .page-number.current {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #ffffff;
+  box-shadow: 0 3px 12px -4px rgba(15, 118, 110, .55);
+}
+body #page-nav .extend.disabled { opacity: .45; }
+
+/* 目录 / 评论 / 相关：统一冷边 */
+#scifi-toc, .giscus-wrap, .scifi-related {
+  border-color: var(--tech-edge);
+  background: linear-gradient(180deg, rgba(8, 145, 178, .04), rgba(255, 255, 255, 0) 40%), #ffffff;
+}
+
+/* 悬浮按钮：加一层青色晕边 */
+#scifi-search-btn, #scifi-top {
+  border-color: rgba(15, 118, 110, .35);
+  box-shadow: 0 2px 10px rgba(8, 145, 178, .18);
+}
+/* 16. 科技感加强：更深冷调背景 / 悬浮面板 / 分页排版 */
+html, body { background: #e9f1f7; }
+#scifi-bg {
+  background:
+    radial-gradient(120% 70% at 50% -14%, rgba(8, 145, 178, .18), transparent 64%),
+    radial-gradient(70% 50% at 100% 100%, rgba(15, 118, 110, .12), transparent 68%),
+    repeating-linear-gradient(0deg, rgba(13, 90, 110, .075) 0 1px, transparent 1px 34px),
+    repeating-linear-gradient(90deg, rgba(13, 90, 110, .055) 0 1px, transparent 1px 34px),
+    linear-gradient(180deg, #e6f0f7 0%, #eef5fa 46%, #e7f0f6 100%);
+}
+body .left-col {
+  background:
+    repeating-linear-gradient(0deg, rgba(13, 90, 110, .05) 0 1px, transparent 1px 26px),
+    linear-gradient(180deg, #e5eef6 0%, #eff6fa 100%);
+  border-right: 1px solid rgba(13, 90, 110, .22);
+}
+body .left-col #header { border-bottom-color: rgba(13, 90, 110, .18); }
+
+body .article {
+  background:
+    linear-gradient(180deg, rgba(8, 145, 178, .06) 0%, rgba(255, 255, 255, 0) 32%),
+    #ffffff;
+  border-color: #d5e1ea;
+  box-shadow: 0 2px 4px rgba(17, 24, 39, .05), 0 12px 30px -22px rgba(13, 90, 110, .55);
+}
+body .article:hover {
+  border-color: rgba(15, 118, 110, .5);
+  box-shadow: 0 16px 34px -20px rgba(13, 90, 110, .45);
+}
+body .article::before, body .article::after { border-color: rgba(8, 145, 178, .7); }
+
+body #page-nav a, body #page-nav .extend, body #page-nav .page-number {
+  min-width: 34px;
+  height: 32px;
+  line-height: 30px;
+  padding: 0 10px;
+  text-align: center;
+  display: inline-block;
+  box-sizing: border-box;
+  vertical-align: middle;
+  margin: 0 4px;
+}
+body #page-nav { text-align: center; padding: 18px 0 40px; }
+/* 17. 背景层次：节点网格 + 斜向走线 + 边缘压暗 */
+html, body { background: #dfeaf3; }
+#scifi-bg {
+  background:
+    radial-gradient(130% 80% at 50% -18%, rgba(8, 145, 178, .22), transparent 62%),
+    radial-gradient(80% 60% at 100% 106%, rgba(15, 118, 110, .16), transparent 66%),
+    radial-gradient(120% 120% at 50% 45%, transparent 52%, rgba(13, 90, 110, .12) 100%),
+    radial-gradient(circle, rgba(8, 145, 178, .16) 1px, transparent 1.4px),
+    repeating-linear-gradient(45deg, rgba(13, 90, 110, .045) 0 1px, transparent 1px 120px),
+    repeating-linear-gradient(0deg, rgba(13, 90, 110, .07) 0 1px, transparent 1px 34px),
+    repeating-linear-gradient(90deg, rgba(13, 90, 110, .07) 0 1px, transparent 1px 34px),
+    linear-gradient(180deg, #dce9f3 0%, #e9f3f9 52%, #dfeaf3 100%);
+  background-size: auto, auto, auto, 34px 34px, auto, auto, auto, auto;
+}
+body .left-col {
+  background:
+    radial-gradient(circle, rgba(8, 145, 178, .13) 1px, transparent 1.3px) 0 0/26px 26px,
+    linear-gradient(180deg, #dfeaf3 0%, #edf5fa 100%);
+}
+/* 18. 让固定背景层透出来（否则被 body 不透明底色盖住） */
+html { background: #dfeaf3; }
+body { background: transparent !important; }
+/* 19. HUD 细节：顶线 / 角标加强 / 页脚状态条 */
+#scifi-bg::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, rgba(8, 145, 178, .55) 22%, rgba(15, 118, 110, .75) 50%, rgba(8, 145, 178, .55) 78%, transparent 100%);
+}
+body .article::before, body .article::after {
+  width: 20px;
+  height: 20px;
+  border-color: rgba(8, 145, 178, .8);
+}
+#footer-info {
+  border-top: 1px solid rgba(13, 90, 110, .18);
+  padding-top: 14px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: .08em;
+  color: #5b7290;
+}
+#footer-info a { color: #0f766e; }
+body .article-entry h2, body .article-entry h3 { letter-spacing: .01em; }
+/* 20. 移动端顶栏跟上科技底色 */
+#mobile-nav {
+  background:
+    repeating-linear-gradient(0deg, rgba(13, 90, 110, .05) 0 1px, transparent 1px 26px),
+    linear-gradient(180deg, #eaf3f9 0%, #f4f9fc 100%) !important;
+  border-bottom: 1px solid rgba(13, 90, 110, .18);
+}
