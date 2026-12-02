@@ -110,6 +110,13 @@ deploy:
   branch: master
   message: 'Site updated: {{ now("yyyy-MM-dd HH:mm:ss") }}'
 
+# 站点地图（配合 robots.txt 便于搜索引擎收录）
+sitemap:
+  path: sitemap.xml
+  rel: false
+  tags: true
+  categories: true
+
 jsonContent:
     meta: false
     pages: false
@@ -125,6 +132,6 @@ jsonContent:
       comments: false
       link: false
       permalink: false
-      excerpt: false
+      excerpt: true
       categories: false
       tags: true

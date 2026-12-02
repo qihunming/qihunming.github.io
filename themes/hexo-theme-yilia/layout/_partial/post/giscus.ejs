@@ -1,0 +1,27 @@
+<% if (theme.giscus && theme.giscus.enable && theme.giscus.repo_id && theme.giscus.category_id) { %>
+<div class="giscus-wrap">
+  <div class="giscus-title">评论区 / comments</div>
+  <div class="giscus"></div>
+  <script src="https://giscus.app/client.js"
+    data-repo="<%= theme.giscus.repo %>"
+    data-repo-id="<%= theme.giscus.repo_id %>"
+    data-category="<%= theme.giscus.category %>"
+    data-category-id="<%= theme.giscus.category_id %>"
+    data-mapping="<%= theme.giscus.mapping || 'pathname' %>"
+    data-strict="0"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="top"
+    data-theme="<%= theme.giscus.theme || 'dark' %>"
+    data-lang="<%= theme.giscus.lang || 'zh-CN' %>"
+    data-loading="lazy"
+    crossorigin="anonymous"
+    async>
+  </script>
+</div>
+<% } else if (theme.giscus && theme.giscus.enable) { %>
+<div class="giscus-wrap">
+  <div class="giscus-title">评论区 / comments</div>
+  <div class="giscus-hint">评论还没配置完整：需要在主题 <code>_config.yml</code> 的 <code>giscus</code> 里填好 <code>repo</code>、<code>repo_id</code>、<code>category_id</code>，说明见《博客维护手册》。</div>
+</div>
+<% } %>

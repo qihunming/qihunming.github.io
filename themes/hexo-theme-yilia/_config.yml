@@ -34,11 +34,11 @@ reward_type: 0
 reward_wording: ''
 
 # 目录：0-关闭；1-文章里写 toc:true 才显示；2-所有文章都显示
-toc: 2
+toc: 0
 toc_hide_index: true
 toc_empty_wording: '本文较短，暂无目录'
 
-top: true
+top: false
 
 # ===== 统计 / 图标 =====
 baidu_analytics: ''
@@ -81,4 +81,15 @@ friends:
   Hexo 文档: https://hexo.io/zh-cn/docs/
   Yilia 主题: https://github.com/litten/hexo-theme-yilia
 
-aboutme: '这里是 qihun 的自留地<br><br>写代码，也写折腾的过程<br>Java · Vue · 一点点运维<br><br>内容按「建站 / 技术笔记 / 项目复盘 / 生活随笔」分类'
+aboutme: '这里是 qihun 的自留地<br><br>写代码，也写折腾的过程<br>Java · Vue · 一点点运维<br><br>内容按「建站 / 技术笔记 / 环境搭建 / 框架实战」分类'
+
+# ===== 评论（giscus：基于 GitHub Discussions，无需服务器）=====
+giscus:
+  enable: true
+  repo: qihunming/qihunming.github.io
+  repo_id: MDEwOlJlcG9zaXRvcnkyMzAwNjExMDA=
+  category: General
+  category_id: DIC_kwDODbZ0LM4DMeaU
+  mapping: pathname
+  theme: dark
+  lang: zh-CN

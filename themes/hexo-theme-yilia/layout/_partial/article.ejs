@@ -122,6 +122,14 @@
     </section>
   <% } %>
 
+  <% if (!index) { %>
+  <%- partial('post/related', {post: post}) %>
+  <% } %>
+
+  <% if (theme.giscus){ %>
+  <%- partial('post/giscus') %>
+  <% } %>
+
   <% if (theme.gitment_owner && theme.gitment_repo &&theme.gitment_oauth && theme.gitment_oauth.client_id && theme.gitment_oauth.client_secret){ %>
   <%- partial('post/gitment', {
       key: post.slug,

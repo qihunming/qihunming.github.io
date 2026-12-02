@@ -1,0 +1,54 @@
+<%
+  /* 相关文章：按标签/分类重合度打分，取前 3 篇 */
+  var cur = post;
+  var pool = site.posts.toArray().filter(function (p) {
+    return p._id !== cur._id && p.layout === 'post';
+  });
+
+  function arr(list) {
+    if (!list) return [];
+    return list.toArray ? list.toArray() : Array.prototype.slice.call(list);
+  }
+
+  function names(list) {
+    return arr(list).map(function (t) { return String(t.name); });
+  }
+
+  var curTags = names(cur.tags);
+  var curCats = names(cur.categories);
+
+  var scored = pool.map(function (p) {
+    var s = 0;
+    var t = names(p.tags), c = names(p.categories);
+    t.forEach(function (n) { if (curTags.indexOf(n) > -1) s += 3; });
+    c.forEach(function (n) { if (curCats.indexOf(n) > -1) s += 2; });
+    return { p: p, s: s };
+  }).filter(function (x) { return x.s > 0; });
+
+  if (scored.length < 3) {
+    pool.forEach(function (p) {
+      if (scored.some(function (x) { return x.p._id === p._id; })) return;
+      scored.push({ p: p, s: 1 });
+    });
+  }
+
+  scored.sort(function (a, b) {
+    if (b.s !== a.s) return b.s - a.s;
+    return b.p.date.valueOf() - a.p.date.valueOf();
+  });
+
+  var related = scored.slice(0, 3).map(function (x) { return x.p; });
+%>
+<% if (related.length) { %>
+<section class="scifi-related">
+  <div class="related-head">继续阅读 / related</div>
+  <div class="related-list">
+    <% related.forEach(function (p) { %>
+    <a class="related-item" href="<%- url_for(p.path) %>">
+      <span class="related-title"><%= p.title %></span>
+      <span class="related-meta"><%- date(p.date, 'YYYY-MM-DD') %><% if (p.categories && p.categories.length) { %> · <%= p.categories.first().name %><% } %></span>
+    </a>
+    <% }); %>
+  </div>
+</section>
+<% } %>
