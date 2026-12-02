@@ -3,7 +3,7 @@
 qihun 的个人博客 —— 记录 Java / Vue / 运维折腾与日常思考。
 
 - 线上地址：https://qihunming.github.io（2026-12-02 已用 `hexo deploy` 真实发布）
-- 技术栈：Hexo 5.4 + hexo-theme-yilia + 自研科幻皮肤（星域背景 / 霓虹描边 / 玻璃卡片）
+- 技术栈：Hexo 8.1.2 + hexo-theme-yilia + 自研科幻皮肤（星域背景 / 霓虹描边 / 玻璃卡片）
 
 ## 常用命令
 
