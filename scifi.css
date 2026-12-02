@@ -37,7 +37,9 @@
   --aura-2:     rgba(139, 92, 246, .26);
   --aura-3:     rgba(244, 114, 182, .16);
   --aura-beam:  rgba(150, 230, 255, .14);
-  --aura-cloud: rgba(130, 190, 255, .14);
+  --ridge-1:    rgba(140, 190, 255, .065);
+  --ridge-2:    rgba(165, 212, 255, .09);
+  --cloud-ink:  rgba(150, 215, 255, .055);
 }
 
 /* ---------- 0.1 时间段配色：凌晨 / 白天 / 黄昏 / 深夜 ---------- */
@@ -55,7 +57,9 @@ html[data-period="dawn"] {
   --aura-2:     rgba(168, 128, 255, .40);
   --aura-3:     rgba(255, 210, 140, .26);
   --aura-beam:  rgba(255, 214, 190, .24);
-  --aura-cloud: rgba(255, 205, 230, .22);
+  --ridge-1:    rgba(255, 200, 235, .09);
+  --ridge-2:    rgba(255, 226, 245, .12);
+  --cloud-ink:  rgba(255, 220, 240, .055);
 }
 html[data-period="day"] {
   /* 白天：云海天光，明显提亮 */
@@ -76,7 +80,9 @@ html[data-period="day"] {
   --aura-2:     rgba(112, 196, 240, .42);
   --aura-3:     rgba(255, 219, 165, .34);
   --aura-beam:  rgba(255, 248, 216, .34);
-  --aura-cloud: rgba(208, 242, 255, .42);
+  --ridge-1:    rgba(188, 228, 250, .10);
+  --ridge-2:    rgba(214, 240, 255, .13);
+  --cloud-ink:  rgba(235, 250, 255, .06);
 }
 html[data-period="dusk"] {
   --bg-deep:    #100a16;
@@ -92,7 +98,9 @@ html[data-period="dusk"] {
   --aura-2:     rgba(244, 114, 182, .38);
   --aura-3:     rgba(160, 110, 246, .30);
   --aura-beam:  rgba(255, 190, 120, .26);
-  --aura-cloud: rgba(255, 178, 140, .26);
+  --ridge-1:    rgba(255, 190, 150, .08);
+  --ridge-2:    rgba(255, 212, 182, .11);
+  --cloud-ink:  rgba(255, 205, 170, .055);
 }
 html[data-period="night"] {
   --bg-deep:    #04060e;
@@ -246,8 +254,79 @@ body {
   100% { opacity: .62; transform: translateX(3%); }
 }
 
-/* 头像外圈的"法阵"符文环：慢速旋转的断续刻度 */
-body .left-col .profilepic::after {
+/* ---------- 1.6 前景：极淡祥云纹 + 雾中仙山 ---------- */
+.scifi-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* 祥云纹：SVG 当遮罩，颜色随时段走，整屏缓慢横移 */
+.scifi-veil .cloud-ink {
+  position: absolute;
+  inset: 0;
+  background: var(--cloud-ink);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='150'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 116 q26 -20 52 0 t52 0 t52 0 t52 0 t52 0 t52 0'/%3E%3Cpath d='M0 142 q26 -14 52 0 t52 0 t52 0 t52 0 t52 0 t52 0'/%3E%3Cpath d='M168 54 q22 -18 44 -6 q16 10 4 24'/%3E%3C/g%3E%3C/svg%3E");
+          mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='150'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 116 q26 -20 52 0 t52 0 t52 0 t52 0 t52 0 t52 0'/%3E%3Cpath d='M0 142 q26 -14 52 0 t52 0 t52 0 t52 0 t52 0 t52 0'/%3E%3Cpath d='M168 54 q22 -18 44 -6 q16 10 4 24'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-size: 520px 240px;
+          mask-size: 520px 240px;
+  -webkit-mask-repeat: repeat;
+          mask-repeat: repeat;
+  filter: blur(1.8px);
+  animation: scifiCloudInk 96s linear infinite alternate;
+}
+
+@keyframes scifiCloudInk {
+  0%   { transform: translate3d(-104px, 0, 0); }
+  100% { transform: translate3d(104px, -8px, 0); }
+}
+
+/* 山影：两层山脊，只在视口最底部，往上渐隐 */
+.scifi-veil .ridges {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 16%;
+  -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, .55) 46%, transparent 92%);
+          mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, .55) 46%, transparent 92%);
+}
+
+.scifi-veil .ridge {
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: 0;
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  animation: scifiRidge 44s ease-in-out infinite alternate;
+}
+
+.scifi-veil .ridge-far {
+  height: 100%;
+  background: linear-gradient(180deg, transparent, var(--ridge-1) 78%);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 420' preserveAspectRatio='none'%3E%3Cpath d='M0 420 L0 262 L120 208 L210 246 L330 74 L420 196 L520 96 L640 226 L760 130 L860 58 L980 216 L1120 112 L1240 36 L1360 198 L1470 128 L1600 232 L1600 420 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+          mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 420' preserveAspectRatio='none'%3E%3Cpath d='M0 420 L0 262 L120 208 L210 246 L330 74 L420 196 L520 96 L640 226 L760 130 L860 58 L980 216 L1120 112 L1240 36 L1360 198 L1470 128 L1600 232 L1600 420 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+}
+
+.scifi-veil .ridge-near {
+  height: 62%;
+  background: linear-gradient(180deg, transparent, var(--ridge-2) 70%);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 420' preserveAspectRatio='none'%3E%3Cpath d='M0 420 L0 344 L160 296 L300 334 L460 240 L620 322 L780 236 L940 328 L1100 262 L1260 336 L1420 288 L1600 318 L1600 420 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+          mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 420' preserveAspectRatio='none'%3E%3Cpath d='M0 420 L0 344 L160 296 L300 334 L460 240 L620 322 L780 236 L940 328 L1100 262 L1260 336 L1420 288 L1600 318 L1600 420 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+  animation-duration: 58s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes scifiRidge {
+  0%   { transform: translate3d(-.8%, 0, 0); }
+  100% { transform: translate3d(.8%, .4%, 0); }
+}
+
+/* 头像外圈的"法阵"符文环：慢速旋转的断续刻度 */body .left-col .profilepic::after {
   content: "";
   position: absolute;
   inset: -26px;
@@ -272,6 +351,8 @@ body .left-col .profilepic::after {
   .scifi-aura .cloud,
   .scifi-aura .ray { animation: none; }
   body .left-col .profilepic::after { animation: none; }
+  .scifi-veil .cloud-ink,
+  .scifi-veil .ridge { animation: none; }
 }
 
 
