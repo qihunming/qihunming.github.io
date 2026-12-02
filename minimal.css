@@ -1547,3 +1547,44 @@ body .article-info .article-category .icon {
   font-size: 11px;
   color: rgba(255, 255, 255, .85);
 }
+
+/* 23. 评论区：登录说明条 + 统一冷边 */
+body .giscus-wrap {
+  border-color: #d5e1ea;
+  background: linear-gradient(180deg, rgba(8, 145, 178, .04), rgba(255, 255, 255, 0) 26%), #ffffff;
+}
+body .giscus-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: -4px 0 16px;
+  padding: 9px 12px;
+  border: 1px solid rgba(8, 145, 178, .16);
+  border-radius: 3px;
+  background: rgba(8, 145, 178, .045);
+  font-size: 11.5px;
+  line-height: 1.7;
+}
+body .giscus-mode {
+  padding: 2px 7px;
+  border: 1px solid rgba(15, 118, 110, .32);
+  border-radius: 2px;
+  background: #ffffff;
+  color: #0f766e;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .06em;
+  white-space: nowrap;
+}
+body .giscus-note { color: #6b7f94; }
+body .giscus-join {
+  margin-left: auto;
+  color: #0f766e;
+  border-bottom: 1px dashed rgba(15, 118, 110, .45);
+  white-space: nowrap;
+}
+body .giscus-join:hover { color: #0b5f59; border-bottom-style: solid; }
+@media (max-width: 800px) {
+  body .giscus-join { margin-left: 0; }
+}
