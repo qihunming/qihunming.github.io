@@ -6,6 +6,10 @@
 (function () {
   'use strict';
 
+  /* 极简浅色模式：星空、光晕、云纹、山影全部不创建，省掉 canvas 与大面积合成开销 */
+  var MINIMAL = true;
+  if (MINIMAL) return;
+
   var canvas = document.getElementById('scifi-bg');
   if (!canvas || !canvas.getContext) return;
 
@@ -235,7 +239,7 @@
   'use strict';
 
   /* ---------- 1. 时间段配色 ---------- */
-  var PERIOD_COLOR = { dawn: '#0a0718', day: '#050b18', dusk: '#0c0712', night: '#04060e' };
+  var PERIOD_COLOR = { dawn: '#ffffff', day: '#ffffff', dusk: '#ffffff', night: '#ffffff' };
 
   function periodOf(hour) {
     if (hour >= 5 && hour < 8) return 'dawn';
@@ -437,8 +441,6 @@
   }
 
   function init() {
-    initAura();
-    initVeil();
     initProgress();
     initCopy();
     initReadTime();
