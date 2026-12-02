@@ -1285,3 +1285,182 @@ body .article-entry h2, body .article-entry h3 { letter-spacing: .01em; }
     linear-gradient(180deg, #eaf3f9 0%, #f4f9fc 100%) !important;
   border-bottom: 1px solid rgba(13, 90, 110, .18);
 }
+/* 21. 「关于本站」抽屉：改为独立左侧浮层，修掉溢出与遮挡 */
+body .tools-col {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  width: 340px;
+  max-width: 88vw;
+  height: 100vh !important;
+  padding: 0 !important;
+  z-index: 1200;
+  opacity: 1;
+  visibility: hidden;
+  transform: translateX(-102%);
+  animation: none !important;
+  transition: transform .18s ease, visibility .18s ease;
+  background: linear-gradient(180deg, #fbfdfe 0%, #eff6fa 100%);
+  border-right: 1px solid rgba(8, 145, 178, .35);
+  box-shadow: 10px 0 36px -14px rgba(13, 60, 80, .35);
+  overflow: hidden;
+}
+body .tools-col::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 60% at 0% 0%, rgba(8, 145, 178, .1), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(13, 90, 110, .055) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(90deg, rgba(13, 90, 110, .045) 0 1px, transparent 1px 24px);
+}
+body .tools-col.show { visibility: visible; transform: none; opacity: 1; animation: none !important; }
+body .tools-col.hide { visibility: hidden; transform: translateX(-102%); opacity: 1; animation: none !important; }
+body .tools-col > * { position: relative !important; z-index: 2; }
+
+/* 顶部三格导航 */
+body .tools-col .tools-nav {
+  display: block !important;
+  position: relative !important;
+  left: auto !important;
+  top: auto !important;
+  height: 46px;
+  margin: 0;
+  padding: 0;
+  background: rgba(255, 255, 255, .82);
+  border-bottom: 1px solid rgba(8, 145, 178, .25);
+}
+body .tools-col .tools-nav ul {
+  display: flex;
+  width: 100% !important;
+  height: 46px;
+  margin: 0;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 0;
+  align-items: center;
+  gap: 6px;
+}
+body .tools-col .tools-nav li { border: 0 !important; flex: 1 1 0; width: auto !important; min-width: 0; }
+body .tools-col .tools-nav li a {
+  display: block;
+  height: 30px;
+  line-height: 28px;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .04em;
+  color: #64748b;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: all .15s ease;
+}
+body .tools-col .tools-nav li a:hover { color: #0f766e; border-color: rgba(8, 145, 178, .35); }
+body .tools-col .tools-nav li a.active { color: #0f766e; background: rgba(8, 145, 178, .08); border-color: rgba(8, 145, 178, .45); }
+
+/* 内容区：占满宽度、可滚动、正常字号 */
+body .tools-col .tools-wrap {
+  width: 100% !important;
+  height: calc(100vh - 46px) !important;
+  padding: 18px 20px 32px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  color: #3b4252;
+}
+body .tools-col .tools-section { width: 100% !important; height: auto !important; color: #3b4252; }
+body .tools-col .tools-section-friends { padding-top: 0 !important; }
+
+/* 关于本站：左对齐正文，不再 flex 居中 */
+body .tools-col .aboutme-wrap {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  color: #3b4252 !important;
+  text-shadow: none !important;
+  font-size: 14px;
+  line-height: 2;
+  text-align: left;
+  word-break: break-word;
+}
+body #js-aboutme { width: auto !important; max-width: 100%; font-size: 14px; line-height: 2; color: #3b4252; }
+body #js-aboutme a { color: #0f766e; }
+body #js-aboutme p { margin: 0 0 1em; }
+
+/* 文章列表（所有文章）：浅底深字 */
+body .tools-col .tools-section .search-wrap { width: auto; margin: 0 0 14px; }
+body .tools-col .search-ipt {
+  width: 100%;
+  padding: 6px 26px 6px 0;
+  color: #334155;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(8, 145, 178, .45);
+  font-family: var(--mono);
+  font-size: 13px;
+}
+body .tools-col .search-wrap .icon { color: #0f766e; right: 2px; }
+body .tools-col .search-ul { margin-top: 8px; }
+body .tools-col .search-ul .search-li { padding: 8px 0; border-bottom: 1px solid rgba(13, 90, 110, .12); }
+body .tools-col .search-ul .search-li:hover { background: rgba(8, 145, 178, .05); }
+body .tools-col .search-ul .search-title { color: #29405a; text-shadow: none; font-size: 13px; }
+body .tools-col .search-ul .search-title .icon { color: #0f766e; }
+body .tools-col .search-ul .search-title:hover { color: #0f766e; }
+body .tools-col .search-ul .search-time,
+body .tools-col .search-ul .search-tag { color: #7a8fa6; font-size: 11.5px; }
+
+/* 标签云：改成方角浅色标签，去掉书签形状 */
+body .tools-col .article-tag-list { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 0; background: transparent !important; }
+body .tools-col .article-tag-list-item { float: none; }
+body .tools-col .article-tag-list .js-tag {
+  height: 24px;
+  line-height: 22px;
+  margin: 0;
+  padding: 0 8px;
+  color: #0f766e !important;
+  background: rgba(8, 145, 178, .08) !important;
+  border: 1px solid rgba(8, 145, 178, .3);
+  border-radius: 2px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+body .tools-col .article-tag-list .js-tag::before,
+body .tools-col .article-tag-list .js-tag::after { display: none; }
+
+/* 抽屉打开时正文不再整体右移/变透明 */
+body .mid-col.show, body .mid-col.hide { animation: none !important; transform: none !important; }
+body .mid-col.show { background: transparent; opacity: 1; }
+body .mid-col.show .article { background: #ffffff; }
+
+/* 抽屉搜索框：占位符在浅底上要看得见 */
+body .tools-col .search-ipt::placeholder { color: #9aa9b8; opacity: 1; }
+body .tools-col .search-ipt:focus { border-bottom-color: #0f766e; outline: none; }
+
+/* 抽屉底部状态条：填一点 HUD 细节 */
+body .tools-col::after {
+  content: "QIHUNMING.GITHUB.IO   //   SYS.OK   ●";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  height: 32px;
+  padding: 0 18px;
+  line-height: 32px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .12em;
+  color: #7b93a8;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .92), rgba(233, 242, 247, .96));
+  border-top: 1px solid rgba(8, 145, 178, .22);
+  pointer-events: none;
+}
+body .tools-col .tools-wrap { padding-bottom: 60px !important; }
+
+/* 打开抽屉时的整页底色：保持浅色，不再切到深空渐变 */
+body #container.show { background: linear-gradient(180deg, #eef5fb 0%, #e4eff7 55%, #f2f8fc 100%) !important; }
+#scifi-bg { width: 100%; height: 100%; }

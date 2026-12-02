@@ -20,6 +20,15 @@
   </url>
   
   <url>
+    <loc>https://qihunming.github.io/2026/11/28/jdk-install/</loc>
+    
+    <lastmod>2026-12-02</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://qihunming.github.io/2026/11/25/navicat-install/</loc>
     
     <lastmod>2026-12-02</lastmod>
@@ -38,7 +47,7 @@
   </url>
   
   <url>
-    <loc>https://qihunming.github.io/2026/11/28/jdk-install/</loc>
+    <loc>https://qihunming.github.io/2026/11/24/office-install/</loc>
     
     <lastmod>2026-12-02</lastmod>
     
@@ -48,15 +57,6 @@
   
   <url>
     <loc>https://qihunming.github.io/2026/11/27/tomcat-install/</loc>
-    
-    <lastmod>2026-12-02</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://qihunming.github.io/2026/11/24/office-install/</loc>
     
     <lastmod>2026-12-02</lastmod>
     
@@ -110,6 +110,27 @@
 
   
   <url>
+    <loc>https://qihunming.github.io/tags/JDK/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://qihunming.github.io/tags/Java/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://qihunming.github.io/tags/Windows/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://qihunming.github.io/tags/Navicat/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
@@ -131,6 +152,34 @@
   </url>
   
   <url>
+    <loc>https://qihunming.github.io/tags/%E7%BC%96%E7%A8%8B/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://qihunming.github.io/tags/%E5%8D%9A%E5%AE%A2/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://qihunming.github.io/tags/%E5%AD%A6%E4%B9%A0/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://qihunming.github.io/tags/Markdown/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://qihunming.github.io/tags/IDEA/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
@@ -145,21 +194,14 @@
   </url>
   
   <url>
-    <loc>https://qihunming.github.io/tags/Windows/</loc>
+    <loc>https://qihunming.github.io/tags/Office/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://qihunming.github.io/tags/JDK/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://qihunming.github.io/tags/Java/</loc>
+    <loc>https://qihunming.github.io/tags/%E5%8A%9E%E5%85%AC%E8%BD%AF%E4%BB%B6/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -235,52 +277,17 @@
     <priority>0.2</priority>
   </url>
   
-  <url>
-    <loc>https://qihunming.github.io/tags/%E7%BC%96%E7%A8%8B/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://qihunming.github.io/tags/%E5%8D%9A%E5%AE%A2/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://qihunming.github.io/tags/%E5%AD%A6%E4%B9%A0/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://qihunming.github.io/tags/Markdown/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://qihunming.github.io/tags/Office/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://qihunming.github.io/tags/%E5%8A%9E%E5%85%AC%E8%BD%AF%E4%BB%B6/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
 
   
   <url>
     <loc>https://qihunming.github.io/categories/%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://qihunming.github.io/categories/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -295,13 +302,6 @@
   
   <url>
     <loc>https://qihunming.github.io/categories/%E5%BB%BA%E7%AB%99/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://qihunming.github.io/categories/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
