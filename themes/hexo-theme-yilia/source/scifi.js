@@ -55,14 +55,28 @@
     }
   }
 
+  /* 星点颜色随时段变化：白天偏暖白金，黄昏偏琥珀，凌晨偏粉紫 */
+  var STAR_TONE = {
+    dawn:  { hue: 312, light: 88, warmHue: 42,  warmLight: 90 },
+    day:   { hue: 42,  light: 94, warmHue: 190, warmLight: 90 },
+    dusk:  { hue: 26,  light: 88, warmHue: 318, warmLight: 86 },
+    night: { hue: 196, light: 88, warmHue: 276, warmLight: 86 }
+  };
+
+  function currentTone() {
+    var p = document.documentElement.getAttribute('data-period') || 'night';
+    return STAR_TONE[p] || STAR_TONE.night;
+  }
+
   function drawStars() {
+    var tone = currentTone();
     for (var i = 0; i < stars.length; i++) {
       var s = stars[i];
       var a = s.alpha * (0.62 + 0.38 * Math.sin(s.phase));
       var x = s.x + parX * s.depth;
       var y = s.y + parY * s.depth;
-      var light = s.warm ? 72 : 86;
-      var hue = s.warm ? 275 : 195;
+      var light = s.warm ? tone.warmLight : tone.light;
+      var hue = s.warm ? tone.warmHue : tone.hue;
 
       ctx.beginPath();
       ctx.fillStyle = 'hsla(' + hue + ',100%,' + light + '%,' + a + ')';
@@ -240,6 +254,20 @@
   applyPeriod();
   window.setInterval(applyPeriod, 5 * 60 * 1000);
 
+  /* ---------- 1.5 灵气层（玄幻光晕） ---------- */
+  function initAura() {
+    if (document.querySelector('.scifi-aura')) return;
+    var aura = document.createElement('div');
+    aura.className = 'scifi-aura';
+    var cloud = document.createElement('span');
+    cloud.className = 'cloud';
+    aura.appendChild(cloud);
+    var ray = document.createElement('span');
+    ray.className = 'ray';
+    aura.appendChild(ray);
+    document.body.appendChild(aura);
+  }
+
   /* 本主题把滚动放在 #container 上（height:100% + overflow-y:auto），
      所以 window.scrollY 永远是 0，必须同时兼容内部滚动容器 */
   var scroller = document.getElementById('container');
@@ -398,6 +426,7 @@
   }
 
   function init() {
+    initAura();
     initProgress();
     initCopy();
     initReadTime();
