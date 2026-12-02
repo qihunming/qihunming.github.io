@@ -44,7 +44,7 @@
 
   
 
-<meta name="generator" content="Hexo 5.4.0"></head>
+<meta name="generator" content="Hexo 8.1.2"></head>
 
 <body>
   <!-- 科幻皮肤：星空背景画布（由 scifi.js 绘制） -->
@@ -210,7 +210,7 @@
 <ul>
 <li>新增 <code>scifi.css</code>、<code>scifi.js</code>，不改主题原文件，全部用覆盖式样式，升级主题也不冲突。</li>
 <li>背景：深空底色 + 三团星云 + 64px 的 HUD 网格，叠加一层 canvas 星空（星点闪烁、缓慢漂移、鼠标视差、偶发流星）。</li>
-<li>卡片：半透明玻璃面板、青色/紫色霓虹描边、四角 HUD 装饰线、hover 微抬升。</li>
+<li>卡片：半透明玻璃面板、青色&#x2F;紫色霓虹描边、四角 HUD 装饰线、hover 微抬升。</li>
 <li>左栏：头像外圈加了一圈旋转的锥形渐变光环，站点名做成渐变字。</li>
 <li>正文：标题带发光色条、代码块深色描边、行内代码荧光、引用块青色左边线、表格暗色化。</li>
 <li>细节：霓虹滚动条、青色选区、回到顶部按钮；<code>prefers-reduced-motion</code> 下自动关闭动效。</li>
@@ -222,10 +222,10 @@
 <li>《md 文件如何编写》补齐了没写完的部分，加了分类和标签。</li>
 <li>新增「分类」「标签」两个索引页，顶部导航四项都能真正点开。</li>
 </ul>
-<h2 id="二、目录怎么分"><a href="#二、目录怎么分" class="headerlink" title="二、目录怎么分"></a>二、目录怎么分</h2><figure class="highlight awk"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">qihunming.github.io/</span><br><span class="line">├─ _config.yml          <span class="comment"># 站点主配置（改这里最多）</span></span><br><span class="line">├─ package.json         <span class="comment"># 依赖与命令（npm run xxx）</span></span><br><span class="line">├─ scaffolds/           <span class="comment"># hexo new 时套用的模板</span></span><br><span class="line">├─ source/              <span class="comment"># 你写的东西</span></span><br><span class="line">│  ├─ _posts/           <span class="comment"># 文章，一篇一个 .md</span></span><br><span class="line">│  ├─ categories/       <span class="comment"># 分类索引页</span></span><br><span class="line">│  ├─ tags/             <span class="comment"># 标签索引页</span></span><br><span class="line">│  └─ images/           <span class="comment"># 文章配图</span></span><br><span class="line">├─ themes<span class="regexp">/hexo-theme-yilia/</span></span><br><span class="line">│  ├─ _config.yml       <span class="comment"># 主题配置（菜单/头像/打赏/目录）</span></span><br><span class="line">│  ├─ layout/           <span class="comment"># 页面模板</span></span><br><span class="line">│  └─ source<span class="regexp">/           # 主题静态资源（scifi.css /</span> scifi.js 就在这）</span><br><span class="line">├─ docs/                <span class="comment"># 维护手册与历史归档</span></span><br><span class="line">├─ logs/                <span class="comment"># 构建、安装日志</span></span><br><span class="line">└─ public/              <span class="comment"># 构建产物，别手改，可随时删</span></span><br></pre></td></tr></table></figure>
+<h2 id="二、目录怎么分"><a href="#二、目录怎么分" class="headerlink" title="二、目录怎么分"></a>二、目录怎么分</h2><figure class="highlight nix"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">qihunming.github.io<span class="symbol">/</span></span><br><span class="line">├─ _config.yml          <span class="comment"># 站点主配置（改这里最多）</span></span><br><span class="line">├─ package.json         <span class="comment"># 依赖与命令（npm run xxx）</span></span><br><span class="line">├─ scaffolds<span class="symbol">/</span>           <span class="comment"># hexo new 时套用的模板</span></span><br><span class="line">├─ source<span class="symbol">/</span>              <span class="comment"># 你写的东西</span></span><br><span class="line">│  ├─ _posts<span class="symbol">/</span>           <span class="comment"># 文章，一篇一个 .md</span></span><br><span class="line">│  ├─ categories<span class="symbol">/</span>       <span class="comment"># 分类索引页</span></span><br><span class="line">│  ├─ tags<span class="symbol">/</span>             <span class="comment"># 标签索引页</span></span><br><span class="line">│  └─ images<span class="symbol">/</span>           <span class="comment"># 文章配图</span></span><br><span class="line">├─ themes<span class="operator">/</span>hexo-theme-yilia<span class="symbol">/</span></span><br><span class="line">│  ├─ _config.yml       <span class="comment"># 主题配置（菜单/头像/打赏/目录）</span></span><br><span class="line">│  ├─ layout<span class="symbol">/</span>           <span class="comment"># 页面模板</span></span><br><span class="line">│  └─ source<span class="symbol">/</span>           <span class="comment"># 主题静态资源（scifi.css / scifi.js 就在这）</span></span><br><span class="line">├─ docs<span class="symbol">/</span>                <span class="comment"># 维护手册与历史归档</span></span><br><span class="line">├─ logs<span class="symbol">/</span>                <span class="comment"># 构建、安装日志</span></span><br><span class="line">└─ public<span class="symbol">/</span>              <span class="comment"># 构建产物，别手改，可随时删</span></span><br></pre></td></tr></table></figure>
 
 <h2 id="三、写作只需要记住三件事"><a href="#三、写作只需要记住三件事" class="headerlink" title="三、写作只需要记住三件事"></a>三、写作只需要记住三件事</h2><ol>
-<li><strong>分类定归属，标签定关键词。</strong> 分类用大类（建站 / 技术笔记 / 项目复盘 / 生活随笔），标签用具体技术（Hexo、Vue、Redis）。</li>
+<li><strong>分类定归属，标签定关键词。</strong> 分类用大类（建站 &#x2F; 技术笔记 &#x2F; 项目复盘 &#x2F; 生活随笔），标签用具体技术（Hexo、Vue、Redis）。</li>
 <li><strong>文件名用英文或数字</strong>，中文文件名在 URL 里会被转义成一长串 <code>%E7...</code>，不好看也不好分享。</li>
 <li><strong>摘要写在 <code>&lt;!-- more --&gt;</code> 之前</strong>，首页卡片就只显示这一段。</li>
 </ol>

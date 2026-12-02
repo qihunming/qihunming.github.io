@@ -20,10 +20,10 @@
 <meta property="article:published_time" content="2021-04-28T06:30:52.000Z">
 <meta property="article:modified_time" content="2026-12-02T02:10:00.000Z">
 <meta property="article:author" content="qihun">
-<meta property="article:tag" content="编程">
+<meta property="article:tag" content="Markdown">
 <meta property="article:tag" content="博客">
 <meta property="article:tag" content="学习">
-<meta property="article:tag" content="Markdown">
+<meta property="article:tag" content="编程">
 <meta name="twitter:card" content="summary">
   
     <link rel="alternative" href="/atom.xml" title="启魂记" type="application/atom+xml">
@@ -45,7 +45,7 @@
 
   
 
-<meta name="generator" content="Hexo 5.4.0"></head>
+<meta name="generator" content="Hexo 8.1.2"></head>
 
 <body>
   <!-- 科幻皮肤：星空背景画布（由 scifi.js 绘制） -->
@@ -212,7 +212,7 @@
 <td><code>## 二级标题</code>、<code>### 三级标题</code>（一篇文章只用一个 <code>#</code>）</td>
 </tr>
 <tr>
-<td>加粗 / 斜体</td>
+<td>加粗 &#x2F; 斜体</td>
 <td><code>**加粗**</code>、<code>*斜体*</code></td>
 </tr>
 <tr>
@@ -249,9 +249,9 @@
 </tr>
 </tbody></table>
 <p>代码块示例：</p>
-<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">function</span> <span class="title">hello</span>(<span class="params">name</span>) </span>&#123;</span><br><span class="line">  <span class="built_in">console</span>.log(<span class="string">&#x27;Hello, &#x27;</span> + name);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">function</span> <span class="title function_">hello</span>(<span class="params">name</span>) &#123;</span><br><span class="line">  <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">&#x27;Hello, &#x27;</span> + name);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
-<h2 id="三、Hexo-标签插件"><a href="#三、Hexo-标签插件" class="headerlink" title="三、Hexo 标签插件"></a>三、Hexo 标签插件</h2><p>标签插件不是 Markdown 语法，而是 Hexo 自己的扩展，写法是 <code>&#123;% 标签名 参数 %&#125;`，用 `&#123;% end标签名 %&#125;</code> 收尾。</p>
+<h2 id="三、Hexo-标签插件"><a href="#三、Hexo-标签插件" class="headerlink" title="三、Hexo 标签插件"></a>三、Hexo 标签插件</h2><p>标签插件不是 Markdown 语法，而是 Hexo 自己的扩展，写法是 <code>&#123;% 标签名 参数 %&#125;</code>，用 <code>&#123;% end标签名 %&#125;</code> 收尾。</p>
 <h3 id="1、引用块（blockquote）"><a href="#1、引用块（blockquote）" class="headerlink" title="1、引用块（blockquote）"></a>1、引用块（blockquote）</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">&#123;% blockquote [作者[, 出处]] [链接] [链接标题] %&#125;</span><br><span class="line">引用的内容</span><br><span class="line">&#123;% endblockquote %&#125;</span><br></pre></td></tr></table></figure>
 
 <p>引用书上的句子：</p>
@@ -274,7 +274,7 @@
 <h3 id="3、图片（image）"><a href="#3、图片（image）" class="headerlink" title="3、图片（image）"></a>3、图片（image）</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&#123;% image /images/demo.png 图片说明 %&#125;</span><br></pre></td></tr></table></figure>
 
 <p>比 <code>![]()</code> 多一个好处：可以控制尺寸，写法是 <code>&#123;% image /images/demo.png 说明 400x300 %&#125;</code>。</p>
-<h3 id="4、链接（link）"><a href="#4、链接（link）" class="headerlink" title="4、链接（link）"></a>4、链接（link）</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&#123;% link Hexo 官方文档 https://hexo.io/zh-cn/docs/ %&#125;</span><br></pre></td></tr></table></figure>
+<h3 id="4、链接（link）"><a href="#4、链接（link）" class="headerlink" title="4、链接（link）"></a>4、链接（link）</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&#123;% <span class="built_in">link</span> Hexo 官方文档 https://hexo.io/zh-cn/docs/ %&#125;</span><br></pre></td></tr></table></figure>
 
 <p>外链加一个外链小图标，比裸链接好看。</p>
 <h3 id="5、原样输出（raw）"><a href="#5、原样输出（raw）" class="headerlink" title="5、原样输出（raw）"></a>5、原样输出（raw）</h3><p>如果正文里确实要显示 <code>&#123;% ... %&#125;</code> 这种字样而不希望被解析，就用 raw 包起来：</p>
