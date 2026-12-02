@@ -34,7 +34,7 @@ body .left-col {
   box-shadow: none;
 }
 body .left-col.show {
-  box-shadow: 0 0 60px rgba(0, 0, 0, .8), inset -1px 0 0 rgba(15, 118, 110,  .15);
+  box-shadow: 8px 0 24px rgba(17, 24, 39, .10);
 }
 
 /* 主题自带的 180px 头图色块在深色皮肤下会露出硬边，关掉，改用上面的渐变 */
@@ -120,11 +120,11 @@ body .left-col .header-menu li a::after {
   transform: translateX(-50%);
   background: linear-gradient(90deg, transparent, var(--cyan), transparent);
   transition: width .15s ease;
-  box-shadow: 0 0 10px rgba(15, 118, 110,  .7);
+  box-shadow: none;
 }
 body .left-col .header-menu li a:hover {
   color: #111827;
-  text-shadow: 0 0 14px rgba(15, 118, 110,  .55);
+  text-shadow: none;
 }
 body .left-col .header-menu li a:hover::after { width: 78%; }
 
