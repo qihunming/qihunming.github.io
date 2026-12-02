@@ -108,7 +108,7 @@ deploy:
   type: git
   repository: https://github.com/qihunming/qihunming.github.io.git
   branch: master
-  message: 'Site updated: {{ now("yyyy-MM-dd HH:mm:ss") }}'
+  message: 'Site updated: {{ now("YYYY-MM-DD HH:mm:ss") }}'
 
 jsonContent:
     meta: false
