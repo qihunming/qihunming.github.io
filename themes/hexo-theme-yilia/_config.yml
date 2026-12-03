@@ -11,6 +11,7 @@ menu:
   归档: /archives/
   分类: /categories/
   标签: /tags/
+  关于: /about/
 
 # 左侧下方社交图标
 subnav:
@@ -74,14 +75,15 @@ slider:
 smart_menu:
   innerArchive: '所有文章'
   friends: '友链'
-  aboutme: '关于本站'
+  aboutme: '关于我'
+
 
 friends:
   GitHub 主页: https://github.com/qihunming
   Hexo 文档: https://hexo.io/zh-cn/docs/
   Yilia 主题: https://github.com/litten/hexo-theme-yilia
 
-aboutme: '这里是 qihun 的自留地<br><br>写代码，也写折腾的过程<br>Java · Vue · 一点点运维<br><br>内容按「建站 / 技术笔记 / 环境搭建 / 框架实战」分类'
+aboutme: '这里是 qihun 的自留地<br><br>写代码，也写折腾的过程<br>Java · Vue · 一点点运维<br><br><a href="/about/" style="border-bottom:1px dashed">查看完整介绍 →</a>'
 
 # ===== 评论（giscus：基于 GitHub Discussions，无需服务器）=====
 giscus:
