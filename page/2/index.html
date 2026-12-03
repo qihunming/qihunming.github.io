@@ -188,29 +188,30 @@
           <div id="js-content" class="content-ll">
             
   
-    <article id="post-git-install" class="article article-type-post  article-index" itemscope itemprop="blogPost">
+    <article id="post-springmvc-redis-session" class="article article-type-post  article-index" itemscope itemprop="blogPost">
   <div class="article-inner">
     
       <header class="article-header">
         
   
     <h1 itemprop="name">
-      <a class="article-title" href="/2026/12/03/git-install/">Git 安装教程：Windows 上那几个决定后面会不会踩坑的选项</a>
+      <a class="article-title" href="/2026/12/04/springmvc-redis-session/">写给一年前的自己：Spring MVC + Redis 的登录态该怎么设计</a>
     </h1>
   
 
         
-        <a href="/2026/12/03/git-install/" class="archive-article-date">
-  	<time datetime="2026-12-03T11:00:00.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-12-03</time>
+        <a href="/2026/12/04/springmvc-redis-session/" class="archive-article-date">
+  	<time datetime="2026-12-04T03:40:00.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-12-04</time>
 </a>
         
       </header>
     
     <div class="article-entry" itemprop="articleBody">
       
-        <p>Git 的安装包一路点下一步也能装上，但换行符、默认分支、凭证管理这几个选项选错，后面提交代码时会出现“整个文件都变了”“每次都要输密码”这类莫名其妙的麻烦。</p>
+        <p>如果我能给一年前的自己发一条消息，内容大概是：<strong>别用 HttpSession，也别急着上 JWT，先把 Redis + 拦截器这套跑通。</strong></p>
+<p>这套东西我现在用在多门店收银系统的后台（Tomcat 9、上下文 <code>/admin</code>、Vue 3 前端），跑了半年没出过登录相关的故障。下面按“为什么、怎么设计、代码、坑”写。</p>
         
-          <a class="article-more-a" href="/2026/12/03/git-install/#more">阅读全文 >></a>
+          <a class="article-more-a" href="/2026/12/04/springmvc-redis-session/#more">阅读全文 >></a>
         
       
 
@@ -224,183 +225,19 @@
 		<ul class="article-tag-list">
 			 
         		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">全栈手册</a>
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color1">Spring MVC</a>
         		</li>
       		 
         		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color4">Git</a>
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color1">Redis</a>
         		</li>
       		 
         		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">版本控制</a>
-        		</li>
-      		
-		</ul>
-	</div>
-
-      
-	<div class="article-category tagcloud">
-		<i class="icon-book icon"></i>
-		<ul class="article-tag-list">
-			 
-        		<li class="article-tag-list-item">
-        			<a href="/categories/环境搭建//" class="article-tag-list-link color5">环境搭建</a>
-        		</li>
-      		
-		</ul>
-	</div>
-
-
-      
-
-      
-      <div class="clearfix"></div>
-    </div>
-  </div>
-</article>
-
-<aside class="wrap-side-operation">
-    <div class="mod-side-operation">
-        
-        
-    </div>
-</aside>
-
-
-
-
-  
-    <article id="post-fullstack-dev-guide" class="article article-type-post  article-index" itemscope itemprop="blogPost">
-  <div class="article-inner">
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="article-title" href="/2026/12/03/fullstack-dev-guide/">Java 9 + Spring MVC 全栈开发教程：从装环境到跑通登录</a>
-    </h1>
-  
-
-        
-        <a href="/2026/12/03/fullstack-dev-guide/" class="archive-article-date">
-  	<time datetime="2026-12-03T10:00:00.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-12-03</time>
-</a>
-        
-      </header>
-    
-    <div class="article-entry" itemprop="articleBody">
-      
-        <p>前面十八篇分别讲一个工具，这篇把它们装进同一个工程：后端 Spring MVC + MyBatis + MySQL + Redis，前端 Vue 3 + Element Plus，容器 Tomcat 9，上下文 <code>/admin</code>。目标很具体——本地跑通一次登录。</p>
-        
-          <a class="article-more-a" href="/2026/12/03/fullstack-dev-guide/#more">阅读全文 >></a>
-        
-      
-
-      
-    </div>
-    <div class="article-info article-info-index">
-      
-      
-	<div class="article-tag tagcloud">
-		<i class="icon-price-tags icon"></i>
-		<ul class="article-tag-list">
-			 
-        		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">全栈手册</a>
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color4">登录态</a>
         		</li>
       		 
         		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">JavaWeb</a>
-        		</li>
-      		 
-        		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color4">SSM</a>
-        		</li>
-      		 
-        		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color4">Vue</a>
-        		</li>
-      		
-		</ul>
-	</div>
-
-      
-	<div class="article-category tagcloud">
-		<i class="icon-book icon"></i>
-		<ul class="article-tag-list">
-			 
-        		<li class="article-tag-list-item">
-        			<a href="/categories/框架实战//" class="article-tag-list-link color5">框架实战</a>
-        		</li>
-      		
-		</ul>
-	</div>
-
-
-      
-
-      
-      <div class="clearfix"></div>
-    </div>
-  </div>
-</article>
-
-<aside class="wrap-side-operation">
-    <div class="mod-side-operation">
-        
-        
-    </div>
-</aside>
-
-
-
-
-  
-    <article id="post-logback-usage" class="article article-type-post  article-index" itemscope itemprop="blogPost">
-  <div class="article-inner">
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="article-title" href="/2026/12/03/logback-usage/">SLF4J + Logback 使用教程：分文件、滚动与 MDC</a>
-    </h1>
-  
-
-        
-        <a href="/2026/12/03/logback-usage/" class="archive-article-date">
-  	<time datetime="2026-12-03T09:30:00.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-12-03</time>
-</a>
-        
-      </header>
-    
-    <div class="article-entry" itemprop="articleBody">
-      
-        <p>日志的价值在出事那十分钟。业务日志能复盘流程，错误日志能直接定位堆栈，前提是两者分开、格式统一、该带上下文的都带上。</p>
-        
-          <a class="article-more-a" href="/2026/12/03/logback-usage/#more">阅读全文 >></a>
-        
-      
-
-      
-    </div>
-    <div class="article-info article-info-index">
-      
-      
-	<div class="article-tag tagcloud">
-		<i class="icon-price-tags icon"></i>
-		<ul class="article-tag-list">
-			 
-        		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">全栈手册</a>
-        		</li>
-      		 
-        		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">Logback</a>
-        		</li>
-      		 
-        		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color1">SLF4J</a>
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color4">拦截器</a>
         		</li>
       		
 		</ul>
@@ -438,32 +275,30 @@
 
 
   
-    <article id="post-daomubiji-tombs-timeline" class="article article-type-post  article-index" itemscope itemprop="blogPost">
+    <article id="post-blog-build-full-process" class="article article-type-post  article-index" itemscope itemprop="blogPost">
   <div class="article-inner">
     
       <header class="article-header">
         
   
     <h1 itemprop="name">
-      <a class="article-title" href="/2026/12/03/daomubiji-tombs-timeline/">盗墓笔记全梳理：九卷历程、下过的墓与人物群像</a>
+      <a class="article-title" href="/2026/12/04/blog-build-full-process/">博客搭建全过程：架构、选型与每一步的取舍</a>
     </h1>
   
 
         
-        <a href="/2026/12/03/daomubiji-tombs-timeline/" class="archive-article-date">
-  	<time datetime="2026-12-03T09:15:00.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-12-03</time>
+        <a href="/2026/12/04/blog-build-full-process/" class="archive-article-date">
+  	<time datetime="2026-12-04T03:00:00.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-12-04</time>
 </a>
         
       </header>
     
     <div class="article-entry" itemprop="articleBody">
       
-        <img src="/images/daomubiji/tietriangle.jpg" width="640" alt="铁三角">
-
-<p>《盗墓笔记》好看的地方不只是下墓，而是它用九本书慢慢把一个跨越几十年的局摊开：老九门、张家、汪家、“它”，每一条线都有人付出代价。</p>
-<p>这篇按“作品结构—全书历程—下过的墓—时间线—人物—老九门—核心谜团—阅读顺序”来排，适合当资料页反复查。</p>
+        <p>这个博客从决定做到第一篇上线，用了一个周末。真正花时间的不是敲命令，是选型：引擎选哪个、托管放哪、主题用哪套、评论怎么办。</p>
+<p>这篇按“架构 → 选型 → 八步落地 → 目录 → 部署 → 踩坑”写，照着做能复现一个一样的站点。</p>
         
-          <a class="article-more-a" href="/2026/12/03/daomubiji-tombs-timeline/#more">阅读全文 >></a>
+          <a class="article-more-a" href="/2026/12/04/blog-build-full-process/#more">阅读全文 >></a>
         
       
 
@@ -477,19 +312,19 @@
 		<ul class="article-tag-list">
 			 
         		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">盗墓笔记</a>
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">Hexo</a>
         		</li>
       		 
         		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">南派三叔</a>
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">GitHub Pages</a>
         		</li>
       		 
         		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color4">老九门</a>
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">架构</a>
         		</li>
       		 
         		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">阅读顺序</a>
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">建站</a>
         		</li>
       		
 		</ul>
@@ -501,7 +336,7 @@
 		<ul class="article-tag-list">
 			 
         		<li class="article-tag-list-item">
-        			<a href="/categories/小说//" class="article-tag-list-link color3">小说</a>
+        			<a href="/categories/建站//" class="article-tag-list-link color3">建站</a>
         		</li>
       		
 		</ul>
@@ -527,32 +362,30 @@
 
 
   
-    <article id="post-daomubiji-two-protagonists" class="article article-type-post  article-index" itemscope itemprop="blogPost">
+    <article id="post-blog-maintenance-details" class="article article-type-post  article-index" itemscope itemprop="blogPost">
   <div class="article-inner">
     
       <header class="article-header">
         
   
     <h1 itemprop="name">
-      <a class="article-title" href="/2026/12/03/daomubiji-two-protagonists/">盗墓笔记双主角：吴邪与张起灵</a>
+      <a class="article-title" href="/2026/12/04/blog-maintenance-details/">博客搭完之后，我会一直维护的 5 个细节</a>
     </h1>
   
 
         
-        <a href="/2026/12/03/daomubiji-two-protagonists/" class="archive-article-date">
-  	<time datetime="2026-12-03T09:00:00.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-12-03</time>
+        <a href="/2026/12/04/blog-maintenance-details/" class="archive-article-date">
+  	<time datetime="2026-12-04T02:20:00.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-12-04</time>
 </a>
         
       </header>
     
     <div class="article-entry" itemprop="articleBody">
       
-        <img src="/images/daomubiji/zhangqiling.jpg" width="420" alt="张起灵">
-
-<p>《盗墓笔记》写了十几年，真正被读者反复翻看的其实是两个人：一个从古董店老板被拖进地下世界，一个活了一百多年却始终在找自己是谁。</p>
-<p>这篇把吴邪和张起灵分开写，再把他们放回同一条时间线上对照。内容以原著小说为准，影视改编有出入的情节不混进来。</p>
+        <p>搭博客那天很爽，三个月后回头看，真正让站点变难看的不是没写新文章，是一堆当初图省事留下的小毛病：原图直传、表格七列、日志乱飞、部署失败当成功。</p>
+<p>这五个细节我现在每次发文都会过一遍，成本很低，收益是三年后站点还能正常打开。</p>
         
-          <a class="article-more-a" href="/2026/12/03/daomubiji-two-protagonists/#more">阅读全文 >></a>
+          <a class="article-more-a" href="/2026/12/04/blog-maintenance-details/#more">阅读全文 >></a>
         
       
 
@@ -566,19 +399,19 @@
 		<ul class="article-tag-list">
 			 
         		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">盗墓笔记</a>
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">Hexo</a>
         		</li>
       		 
         		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">南派三叔</a>
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">维护</a>
         		</li>
       		 
         		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color4">张起灵</a>
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">图片压缩</a>
         		</li>
       		 
         		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">吴邪</a>
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">部署</a>
         		</li>
       		
 		</ul>
@@ -590,7 +423,7 @@
 		<ul class="article-tag-list">
 			 
         		<li class="article-tag-list-item">
-        			<a href="/categories/小说//" class="article-tag-list-link color3">小说</a>
+        			<a href="/categories/建站//" class="article-tag-list-link color3">建站</a>
         		</li>
       		
 		</ul>
@@ -616,29 +449,30 @@
 
 
   
-    <article id="post-vue3-usage" class="article article-type-post  article-index" itemscope itemprop="blogPost">
+    <article id="post-blog-peripherals-comments-rss-stats" class="article article-type-post  article-index" itemscope itemprop="blogPost">
   <div class="article-inner">
     
       <header class="article-header">
         
   
     <h1 itemprop="name">
-      <a class="article-title" href="/2026/12/03/vue3-usage/">Vue 3 使用教程：路由、Vuex、Element Plus 与 axios</a>
+      <a class="article-title" href="/2026/12/04/blog-peripherals-comments-rss-stats/">评论、RSS、统计：一个纯静态博客的周边是怎么配齐的</a>
     </h1>
   
 
         
-        <a href="/2026/12/03/vue3-usage/" class="archive-article-date">
-  	<time datetime="2026-12-03T09:00:00.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-12-03</time>
+        <a href="/2026/12/04/blog-peripherals-comments-rss-stats/" class="archive-article-date">
+  	<time datetime="2026-12-04T01:40:00.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-12-04</time>
 </a>
         
       </header>
     
     <div class="article-entry" itemprop="articleBody">
       
-        <p>前端这套组合的分工很清楚：Router 管页面跳转，Vuex 管跨组件状态，Element Plus 管界面，axios 管请求。四件事各写各的，不要互相掺。</p>
+        <p>静态博客最尴尬的地方：正文能生成，周边全是“别人的服务”。评论要有数据库，统计要有埋点，RSS 要有订阅源。我一开始想全都自己搭，算了一下服务器和备案成本，立刻放弃了。</p>
+<p>现在的组合是：<strong>giscus 评论 + hexo-generator-feed 订阅 + Search Console 看搜索</strong>，月成本 0 元。</p>
         
-          <a class="article-more-a" href="/2026/12/03/vue3-usage/#more">阅读全文 >></a>
+          <a class="article-more-a" href="/2026/12/04/blog-peripherals-comments-rss-stats/#more">阅读全文 >></a>
         
       
 
@@ -652,15 +486,19 @@
 		<ul class="article-tag-list">
 			 
         		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">全栈手册</a>
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">GitHub Pages</a>
         		</li>
       		 
         		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color4">Vue</a>
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color2">giscus</a>
         		</li>
       		 
         		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">Element Plus</a>
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color4">RSS</a>
+        		</li>
+      		 
+        		<li class="article-tag-list-item">
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">博客周边</a>
         		</li>
       		
 		</ul>
@@ -672,7 +510,7 @@
 		<ul class="article-tag-list">
 			 
         		<li class="article-tag-list-item">
-        			<a href="/categories/技术笔记//" class="article-tag-list-link color5">技术笔记</a>
+        			<a href="/categories/建站//" class="article-tag-list-link color3">建站</a>
         		</li>
       		
 		</ul>
@@ -698,29 +536,30 @@
 
 
   
-    <article id="post-tomcat9-usage" class="article article-type-post  article-index" itemscope itemprop="blogPost">
+    <article id="post-why-not-hexo-hugo" class="article article-type-post  article-index" itemscope itemprop="blogPost">
   <div class="article-inner">
     
       <header class="article-header">
         
   
     <h1 itemprop="name">
-      <a class="article-title" href="/2026/12/03/tomcat9-usage/">Tomcat 9 使用教程：部署、日志与热更新</a>
+      <a class="article-title" href="/2026/12/04/why-not-hexo-hugo/">为什么我最后没用 Hexo/Hugo，自己写了一个发布器</a>
     </h1>
   
 
         
-        <a href="/2026/12/03/tomcat9-usage/" class="archive-article-date">
-  	<time datetime="2026-12-03T08:30:00.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-12-03</time>
+        <a href="/2026/12/04/why-not-hexo-hugo/" class="archive-article-date">
+  	<time datetime="2026-12-04T01:00:00.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-12-04</time>
 </a>
         
       </header>
     
     <div class="article-entry" itemprop="articleBody">
       
-        <p>Tomcat 装好只是开始，日常用的是部署、看日志、调 JVM、改完代码怎么生效。这几件事理顺，联调效率会差一倍。</p>
+        <p>站点文章过了一百篇以后，我认真考虑过换掉 Hexo，也认真考虑过干脆自己写一个静态站点生成器。两个方案最后都被否了，落地的是第三种：<strong>引擎不动，发布链路自己写。</strong></p>
+<p>现在回头看，这个决定是对的。Hexo 生成 200 个文件 760 毫秒，Hugo 大概能再快十倍，但快出来的那 0.7 秒，对我一周写三篇的节奏没有任何意义。</p>
         
-          <a class="article-more-a" href="/2026/12/03/tomcat9-usage/#more">阅读全文 >></a>
+          <a class="article-more-a" href="/2026/12/04/why-not-hexo-hugo/#more">阅读全文 >></a>
         
       
 
@@ -734,15 +573,19 @@
 		<ul class="article-tag-list">
 			 
         		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">全栈手册</a>
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">Hexo</a>
         		</li>
       		 
         		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">JavaWeb</a>
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">Hugo</a>
         		</li>
       		 
         		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color2">Tomcat</a>
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">静态博客</a>
+        		</li>
+      		 
+        		<li class="article-tag-list-item">
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color2">Python</a>
         		</li>
       		
 		</ul>
@@ -754,7 +597,7 @@
 		<ul class="article-tag-list">
 			 
         		<li class="article-tag-list-item">
-        			<a href="/categories/技术笔记//" class="article-tag-list-link color5">技术笔记</a>
+        			<a href="/categories/建站//" class="article-tag-list-link color3">建站</a>
         		</li>
       		
 		</ul>
@@ -780,31 +623,29 @@
 
 
   
-    <article id="post-jueshitangmen-guide" class="article article-type-post  article-index" itemscope itemprop="blogPost">
+    <article id="post-travel-plan-template" class="article article-type-post  article-index" itemscope itemprop="blogPost">
   <div class="article-inner">
     
       <header class="article-header">
         
   
     <h1 itemprop="name">
-      <a class="article-title" href="/2026/12/03/jueshitangmen-guide/">《绝世唐门》设定总览：霍雨浩、魂导器时代与魂兽谱</a>
+      <a class="article-title" href="/2026/12/03/travel-plan-template/">旅游计划书通用模板：填几格，预算自动算</a>
     </h1>
   
 
         
-        <a href="/2026/12/03/jueshitangmen-guide/" class="archive-article-date">
-  	<time datetime="2026-12-03T08:10:00.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-12-03</time>
+        <a href="/2026/12/03/travel-plan-template/" class="archive-article-date">
+  	<time datetime="2026-12-03T15:00:00.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-12-03</time>
 </a>
         
       </header>
     
     <div class="article-entry" itemprop="articleBody">
       
-        <img src="/images/novel/jueshitangmen.jpg" width="640" alt="绝世唐门 霍雨浩">
-
-<p>《绝世唐门》是《斗罗大陆》第二部，时间线在唐门创立一万年之后。唐三的时代已经成了传说，唐门衰落、魂导器崛起、日月大陆撞进版图，整个大陆的规则都变了。</p>
+        <p>做攻略最烦的不是查资料，是钱算不清：机票、住宿、门票、吃饭散在备忘录里，最后只能拍脑袋估一个数。这个表把行程和预算放在一起，填单价和数量，小计、分类汇总、人均、余额全自动出来。</p>
         
-          <a class="article-more-a" href="/2026/12/03/jueshitangmen-guide/#more">阅读全文 >></a>
+          <a class="article-more-a" href="/2026/12/03/travel-plan-template/#more">阅读全文 >></a>
         
       
 
@@ -818,15 +659,15 @@
 		<ul class="article-tag-list">
 			 
         		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">绝世唐门</a>
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">模板</a>
         		</li>
       		 
         		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color4">霍雨浩</a>
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">旅行</a>
         		</li>
       		 
         		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">魂兽</a>
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color1">Excel</a>
         		</li>
       		
 		</ul>
@@ -838,7 +679,167 @@
 		<ul class="article-tag-list">
 			 
         		<li class="article-tag-list-item">
-        			<a href="/categories/小说//" class="article-tag-list-link color3">小说</a>
+        			<a href="/categories/效率//" class="article-tag-list-link color3">效率</a>
+        		</li>
+      		
+		</ul>
+	</div>
+
+
+      
+
+      
+      <div class="clearfix"></div>
+    </div>
+  </div>
+</article>
+
+<aside class="wrap-side-operation">
+    <div class="mod-side-operation">
+        
+        
+    </div>
+</aside>
+
+
+
+
+  
+    <article id="post-mobile-games" class="article article-type-post  article-index" itemscope itemprop="blogPost">
+  <div class="article-inner">
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="/2026/12/03/mobile-games/">手游推荐：原神、王者荣耀、三国杀，通勤路上也能玩</a>
+    </h1>
+  
+
+        
+        <a href="/2026/12/03/mobile-games/" class="archive-article-date">
+  	<time datetime="2026-12-03T14:30:00.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-12-03</time>
+</a>
+        
+      </header>
+    
+    <div class="article-entry" itemprop="articleBody">
+      
+        <p>手游的评判标准和单机不一样：能不能碎片时间玩、要不要天天上线、氪不氪，比画面更重要。下面这几款覆盖开放世界、MOBA、卡牌、塔防和射击，按自己的时间选。</p>
+        
+          <a class="article-more-a" href="/2026/12/03/mobile-games/#more">阅读全文 >></a>
+        
+      
+
+      
+    </div>
+    <div class="article-info article-info-index">
+      
+      
+	<div class="article-tag tagcloud">
+		<i class="icon-price-tags icon"></i>
+		<ul class="article-tag-list">
+			 
+        		<li class="article-tag-list-item">
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">手游</a>
+        		</li>
+      		 
+        		<li class="article-tag-list-item">
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">游戏推荐</a>
+        		</li>
+      		
+		</ul>
+	</div>
+
+      
+	<div class="article-category tagcloud">
+		<i class="icon-book icon"></i>
+		<ul class="article-tag-list">
+			 
+        		<li class="article-tag-list-item">
+        			<a href="/categories/游戏//" class="article-tag-list-link color3">游戏</a>
+        		</li>
+      		
+		</ul>
+	</div>
+
+
+      
+
+      
+      <div class="clearfix"></div>
+    </div>
+  </div>
+</article>
+
+<aside class="wrap-side-operation">
+    <div class="mod-side-operation">
+        
+        
+    </div>
+</aside>
+
+
+
+
+  
+    <article id="post-single-player-games" class="article article-type-post  article-index" itemscope itemprop="blogPost">
+  <div class="article-inner">
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="article-title" href="/2026/12/03/single-player-games/">单机游戏推荐：冰封王座、GTA、史莱姆牧场，够玩一整年</a>
+    </h1>
+  
+
+        
+        <a href="/2026/12/03/single-player-games/" class="archive-article-date">
+  	<time datetime="2026-12-03T14:00:00.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-12-03</time>
+</a>
+        
+      </header>
+    
+    <div class="article-entry" itemprop="articleBody">
+      
+        <p>单机的好处是不用等人、不用被队友气到，随时暂停。下面这几款覆盖 RTS、开放世界、模拟经营、动作和双人合作，基本都是各自类型里绕不开的名字。</p>
+        
+          <a class="article-more-a" href="/2026/12/03/single-player-games/#more">阅读全文 >></a>
+        
+      
+
+      
+    </div>
+    <div class="article-info article-info-index">
+      
+      
+	<div class="article-tag tagcloud">
+		<i class="icon-price-tags icon"></i>
+		<ul class="article-tag-list">
+			 
+        		<li class="article-tag-list-item">
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">游戏推荐</a>
+        		</li>
+      		 
+        		<li class="article-tag-list-item">
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">单机游戏</a>
+        		</li>
+      		 
+        		<li class="article-tag-list-item">
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color1">Steam</a>
+        		</li>
+      		
+		</ul>
+	</div>
+
+      
+	<div class="article-category tagcloud">
+		<i class="icon-book icon"></i>
+		<ul class="article-tag-list">
+			 
+        		<li class="article-tag-list-item">
+        			<a href="/categories/游戏//" class="article-tag-list-link color3">游戏</a>
         		</li>
       		
 		</ul>
@@ -866,7 +867,7 @@
   
   
     <nav id="page-nav">
-      <a class="extend prev" rel="prev" href="/">&laquo; Prev</a><a class="page-number" href="/">1</a><span class="page-number current">2</span><a class="page-number" href="/page/3/">3</a><a class="page-number" href="/page/4/">4</a><span class="space">&hellip;</span><a class="page-number" href="/page/6/">6</a><a class="extend next" rel="next" href="/page/3/">Next &raquo;</a>
+      <a class="extend prev" rel="prev" href="/">&laquo; Prev</a><a class="page-number" href="/">1</a><span class="page-number current">2</span><a class="page-number" href="/page/3/">3</a><a class="page-number" href="/page/4/">4</a><span class="space">&hellip;</span><a class="page-number" href="/page/8/">8</a><a class="extend next" rel="next" href="/page/3/">Next &raquo;</a>
     </nav>
   
 
@@ -992,6 +993,18 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color2">Tomcat</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color5">Hexo</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color1">Spring MVC</a>
+              </li>
+             
+              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color4">Vue</a>
               </li>
              
@@ -1020,11 +1033,19 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color1">Redis</a>
+              </li>
+             
+              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color2">Spring</a>
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color2">Tomcat</a>
+                <a href="javascript:void(0)" class="js-tag color3">部署</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">GitHub Pages</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -1037,6 +1058,10 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
              
               <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color4">SSM</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">Navicat</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -1056,11 +1081,67 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color1">Redis</a>
+                <a href="javascript:void(0)" class="js-tag color5">收银系统</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">模板</a>
               </li>
              
               <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color3">Element Plus</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color4">关于页</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">转化</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color5">个人品牌</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">维护</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color5">图片压缩</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">架构</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">建站</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color2">giscus</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color4">RSS</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color5">博客周边</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color5">人月神话</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color5">读书笔记</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color5">项目管理</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -1092,15 +1173,11 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color4">电视剧</a>
+                <a href="javascript:void(0)" class="js-tag color3">DBeaver</a>
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color3">人物</a>
-              </li>
-             
-              <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color5">IDEA</a>
+                <a href="javascript:void(0)" class="js-tag color4">DataGrip</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -1121,6 +1198,22 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
              
               <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color3">异火</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color4">电视剧</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">人物</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color5">IDEA</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color5">JDK9</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -1148,10 +1241,6 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color3">手游</a>
-              </li>
-             
-              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color3">编程</a>
               </li>
              
@@ -1168,19 +1257,11 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color2">Office</a>
-              </li>
-             
-              <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color5">办公软件</a>
-              </li>
-             
-              <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color3">Navicat</a>
-              </li>
-             
-              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color1">数据库工具</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">手游</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -1196,7 +1277,31 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color5">Hexo</a>
+                <a href="javascript:void(0)" class="js-tag color2">Office</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color5">办公软件</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">复盘</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color4">打印机</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">幂等</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color5">Vue3</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color4">多门店</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -1220,6 +1325,30 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color4">登录态</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color4">拦截器</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">上线</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color5">检查清单</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">运维</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color3">排查</a>
+              </li>
+             
+              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color3">旅行</a>
               </li>
              
@@ -1228,7 +1357,7 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color3">模板</a>
+                <a href="javascript:void(0)" class="js-tag color3">效率</a>
               </li>
              
               <li class="article-tag-list-item">
@@ -1240,7 +1369,15 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
               </li>
              
               <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color3">效率</a>
+                <a href="javascript:void(0)" class="js-tag color5">Hugo</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color5">静态博客</a>
+              </li>
+             
+              <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color2">Python</a>
               </li>
             
             <div class="clearfix"></div>
